@@ -1479,4 +1479,11 @@
     <string name="home_server_card_refresh_failed">Gagal memperbarui informasi server</string>
     <string name="settings_renderer_max_refresh_rate_title">Minta Refresh Rate Maksimum</string>
     <string name="settings_renderer_max_refresh_rate_summary">Minta layar beralih ke refresh rate tertinggi yang didukung pada resolusi saat ini untuk menghilangkan batas frame rate pada beberapa perangkat</string>
+    <string name="account_change_cape_from_file">Dari File</string>
+    <string name="home_stats_today">%s jam hari ini</string>
+    <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
+    <string name="home_changelog_title">Catatan Perubahan</string>
+    <string name="home_changelog_content">• Galeri cape untuk akun offline\n• Waktu main dan log game terakhir di beranda\n• Export modpack diperbaiki\n• Dropdown versi diperbaiki</string>
+    <string name="home_last_log">Log Game Terakhir</string>
+    <string name="home_last_log_none">Belum ada log</string>
 </resources>

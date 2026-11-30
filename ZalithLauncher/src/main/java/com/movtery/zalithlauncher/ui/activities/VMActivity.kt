@@ -117,6 +117,7 @@ import com.movtery.zalithlauncher.game.plugin.PluginLoader
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
 import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.game.version.installed.PlayTimeRepository
 import com.movtery.zalithlauncher.note_weaver.ui.NoteWeaverPanel
 import com.movtery.zalithlauncher.setting.ControlSettings
 import com.movtery.zalithlauncher.setting.GameUiSettings
@@ -180,7 +181,9 @@ data class LaunchSession(
     val launcher: Launcher,
     val handler: AbstractHandler,
     val inputSender: CharacterSenderStrategy
-)
+) {
+    val startTime: Long = System.currentTimeMillis()
+}
 
 /** 初始化状态操作流程 */
 sealed interface VMOperation {
@@ -712,6 +715,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     private fun onLauncherExit(exitCode: Int, isSignal: Boolean) {
+        vmViewModel.currentLayout?.session
+            ?.takeIf { it.launcher is GameLauncher }
+            ?.let { PlayTimeRepository.record(System.currentTimeMillis() - it.startTime) }
         stopAllService()
         if (exitCode != 0) {
             val session = vmViewModel.currentLayout?.session

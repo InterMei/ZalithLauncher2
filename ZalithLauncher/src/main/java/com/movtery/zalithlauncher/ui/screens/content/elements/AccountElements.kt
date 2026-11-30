@@ -1422,6 +1422,7 @@ fun ChangeSkinDialog(
     onFetchCapes: () -> Unit
 ) {
     var showCapeSelector by remember { mutableStateOf(false) }
+    var showCapeGallery by remember { mutableStateOf(false) }
 
     var isFetchingCapes by remember { mutableStateOf(false) }
 
@@ -1484,6 +1485,20 @@ fun ChangeSkinDialog(
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
             uri?.let(onCapePicked)
         }
+
+    if (showCapeGallery) {
+        CapeGalleryDialog(
+            onSelected = { file ->
+                showCapeGallery = false
+                onCapePicked(Uri.fromFile(file))
+            },
+            onPickFile = {
+                showCapeGallery = false
+                capePicker.launch(arrayOf("image/png"))
+            },
+            onDismissRequest = { showCapeGallery = false }
+        )
+    }
 
     // 皮肤状态变化时重载预览皮肤
     val previewSkin by produceState<ByteArray?>(null, skinState) {
@@ -1654,7 +1669,7 @@ fun ChangeSkinDialog(
                                         )
                                     },
                                     onClick = {
-                                        capePicker.launch(arrayOf("image/png"))
+                                        showCapeGallery = true
                                     }
                                 )
                                 if (previewCape != null) {
