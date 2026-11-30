@@ -19,7 +19,6 @@
 package com.movtery.zalithlauncher.ui.screens.content
 
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -555,17 +554,10 @@ private fun NavigationUI(
 
                     val context = LocalContext.current
 
+                    //直接让用户选择保存位置：部分系统禁止授权“下载”等根目录，选目录会失败
                     val safLauncher = rememberLauncherForActivityResult(
-                        ActivityResultContracts.StartActivityForResult()
-                    ) { result ->
-                        val uri = result.data?.data?.let { uri ->
-                            //获取永久读写uri
-                            context.contentResolver.takePersistableUriPermission(
-                                uri,
-                                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                            )
-                            uri
-                        }
+                        ActivityResultContracts.CreateDocument("application/octet-stream")
+                    ) { uri ->
                         if (uri != null) {
                             viewModel.startExport(
                                 context = context,
@@ -600,9 +592,9 @@ private fun NavigationUI(
                                 showSelectTip = false
                                 //开始选择目录
                                 viewModel.updateSelecting(true)
-                                safLauncher.launch(
-                                    Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                                )
+                                val info = viewModel.exportInfo.value
+                                val suffix = if (info.packType == PackType.Modrinth) "mrpack" else "zip"
+                                safLauncher.launch("${info.name}.$suffix")
                             }
                         )
                     }

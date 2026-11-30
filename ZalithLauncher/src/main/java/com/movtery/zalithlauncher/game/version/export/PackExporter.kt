@@ -21,7 +21,6 @@ package com.movtery.zalithlauncher.game.version.export
 import android.content.Context
 import android.net.Uri
 import com.movtery.zalithlauncher.R
-import com.movtery.zalithlauncher.context.writeLocalFile
 import com.movtery.zalithlauncher.coroutine.TaskFlowExecutor
 import com.movtery.zalithlauncher.coroutine.TitledTask
 import com.movtery.zalithlauncher.coroutine.addTask
@@ -40,6 +39,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import org.apache.commons.io.FileUtils
 import java.io.File
+import java.io.IOException
 
 private const val TAG = "PackExporter"
 
@@ -131,11 +131,9 @@ class PackExporter(
                         preserveFileTime = false
                     )
 
-                    context.writeLocalFile(
-                        inputFile = pack,
-                        outputUri = outputUri,
-                        mimeType = "application/*"
-                    )
+                    context.contentResolver.openOutputStream(outputUri, "wt")?.use { out ->
+                        FileUtils.copyFile(pack, out)
+                    } ?: throw IOException("Failed to open the output file: $outputUri")
                 }
 
                 addTask(
