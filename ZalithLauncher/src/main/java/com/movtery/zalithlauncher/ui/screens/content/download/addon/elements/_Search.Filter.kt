@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.elements
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -40,14 +41,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExposedDropdownMenu
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -284,12 +284,11 @@ private fun <E> SuggestionsText(
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused = interactionSource.collectIsFocusedAsState().value
     val showSuggestions = isFocused && suggestions.isNotEmpty()
-    ExposedDropdownMenuBox(
-        expanded = showSuggestions,
-        onExpandedChange = {
-            focusManager.clearFocus(false)
-        }
-    ) {
+    //候选列表直接排在输入框下方，不使用弹窗：弹窗在刘海屏横屏下会与输入框错位
+    BackHandler(enabled = showSuggestions) {
+        focusManager.clearFocus(false)
+    }
+    Column {
         val fieldShape by animateShapeAsState(
             if (showSuggestions) RoundedCornerShape(
                 topStart = 16.0.dp, topEnd = 16.0.dp,
@@ -299,8 +298,7 @@ private fun <E> SuggestionsText(
         )
         OwnOutlinedTextField(
             modifier = modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+                .fillMaxWidth(),
             value = value,
             onValueChange = onValueChange,
             shape = fieldShape,
@@ -324,37 +322,44 @@ private fun <E> SuggestionsText(
             keyboardActions = KeyboardActions(
                 onSearch = {
                     onSearch()
+                    focusManager.clearFocus(false)
                 }
             ),
             interactionSource = interactionSource
         )
 
-        ExposedDropdownMenu(
-            expanded = showSuggestions,
-            onDismissRequest = {
-                focusManager.clearFocus(false)
-            },
-            shape = RoundedCornerShape(
-                topStart = 0.dp, topEnd = 0.dp,
-                bottomStart = 16.0.dp, bottomEnd = 16.0.dp,
-            )
-        ) {
-            suggestions.forEach { item ->
-                DropdownMenuItem(
-                    text = {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            suggestionLabel(item)
-                        }
-                    },
-                    onClick = {
-                        onSuggestionClick(item)
-                        focusManager.clearFocus(false)
+        AnimatedVisibility(visible = showSuggestions) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(
+                    topStart = 0.dp, topEnd = 0.dp,
+                    bottomStart = 16.0.dp, bottomEnd = 16.0.dp,
+                ),
+                color = MaterialTheme.colorScheme.surfaceContainer
+            ) {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 200.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    suggestions.forEach { item ->
+                        DropdownMenuItem(
+                            text = {
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    suggestionLabel(item)
+                                }
+                            },
+                            onClick = {
+                                onSuggestionClick(item)
+                                focusManager.clearFocus(false)
+                            }
+                        )
                     }
-                )
+                }
             }
         }
     }

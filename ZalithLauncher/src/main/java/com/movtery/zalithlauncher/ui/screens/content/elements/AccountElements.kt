@@ -1399,6 +1399,8 @@ sealed interface ChangeCape {
     data class ChangeCapeData(
         val cape: PlayerProfile.Cape
     ) : ChangeCape
+    /** 离线账号的本地披风，[cacheFile] 为 null 表示移除 */
+    data class LocalCape(val cacheFile: File?) : ChangeCape
 }
 
 @Composable
@@ -1411,6 +1413,8 @@ fun ChangeSkinDialog(
     onCapeStateChange: (ChangeCape) -> Unit,
     isImportingSkin: Boolean,
     onSkinPicked: (Uri) -> Unit,
+    onCapePicked: (Uri) -> Unit,
+    onApplyLocalCape: (File?) -> Unit,
     onDismissRequest: () -> Unit,
     onResetSkin: () -> Unit,
     onApplySkin: (File, SkinModelType) -> Unit,
@@ -1439,7 +1443,14 @@ fun ChangeSkinDialog(
     }
 
     // 加载披风
-    val previewCape by produceState<ByteArray?>(null, currentCapeToLoad, availableCapes) {
+    val previewCape by produceState<ByteArray?>(null, currentCapeToLoad, availableCapes, capeState) {
+        if (account.isLocalAccount()) {
+            value = withContext(Dispatchers.IO) {
+                val file = if (capeState is ChangeCape.LocalCape) capeState.cacheFile else account.getCapeFile()
+                runCatching { file?.takeIf { it.exists() }?.readBytes() }.getOrNull()
+            }
+            return@produceState
+        }
         if (!account.isMicrosoftAccount()) return@produceState
 
         value = withContext(Dispatchers.IO) {
@@ -1467,6 +1478,11 @@ fun ChangeSkinDialog(
     val skinPicker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
             uri?.let(onSkinPicked)
+        }
+
+    val capePicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            uri?.let(onCapePicked)
         }
 
     // 皮肤状态变化时重载预览皮肤
@@ -1625,7 +1641,41 @@ fun ChangeSkinDialog(
                                 }
                             }
 
-                            //仅微软账号支持更改披风
+                            //离线账号：选择或移除本地披风
+                            if (account.isLocalAccount()) {
+                                InfoLayoutTextItem(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    title = stringResource(R.string.account_change_cape),
+                                    icon = {
+                                        Icon(
+                                            modifier = Modifier.size(22.dp),
+                                            painter = painterResource(R.drawable.ic_styler),
+                                            contentDescription = null
+                                        )
+                                    },
+                                    onClick = {
+                                        capePicker.launch(arrayOf("image/png"))
+                                    }
+                                )
+                                if (previewCape != null) {
+                                    InfoLayoutTextItem(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        title = stringResource(R.string.account_change_cape_remove),
+                                        icon = {
+                                            Icon(
+                                                modifier = Modifier.size(22.dp),
+                                                painter = painterResource(R.drawable.ic_restart_alt),
+                                                contentDescription = null
+                                            )
+                                        },
+                                        onClick = {
+                                            onCapeStateChange(ChangeCape.LocalCape(null))
+                                        }
+                                    )
+                                }
+                            }
+
+                            //微软账号：选择拥有的披风
                             if (account.isMicrosoftAccount()) {
                                 InfoLayoutTextItem(
                                     modifier = Modifier.fillMaxWidth(),
@@ -1704,6 +1754,9 @@ fun ChangeSkinDialog(
 
                                 if (capeState is ChangeCape.ChangeCapeData) {
                                     onApplyCape(capeState.cape)
+                                }
+                                if (capeState is ChangeCape.LocalCape) {
+                                    onApplyLocalCape(capeState.cacheFile)
                                 }
 
                                 onDismissRequest()

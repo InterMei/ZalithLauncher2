@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.viewmodel
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
@@ -45,6 +46,7 @@ import com.movtery.zalithlauncher.game.account.wardrobe.SkinModelType
 import com.movtery.zalithlauncher.game.account.wardrobe.SkinType
 import com.movtery.zalithlauncher.game.account.wardrobe.capeLocalRes
 import com.movtery.zalithlauncher.game.account.wardrobe.getLocalUUIDWithSkinModel
+import com.movtery.zalithlauncher.game.account.wardrobe.isValidCapeSize
 import com.movtery.zalithlauncher.game.account.wardrobe.isSlimModel
 import com.movtery.zalithlauncher.game.account.wardrobe.isValid
 import com.movtery.zalithlauncher.game.account.wardrobe.validateSkinFile
@@ -113,6 +115,9 @@ sealed interface AccountManageIntent {
     data class UpdatePendingCapeData(val capeState: ChangeCape) :
         AccountManageIntent
     data class OnSkinPicked(val uri: Uri) : AccountManageIntent
+    data class OnCapePicked(val uri: Uri) : AccountManageIntent
+    /** 应用离线账号的本地披风，[file] 为 null 时移除 */
+    data class ApplyLocalCape(val account: Account, val file: File?) : AccountManageIntent
     data object ResetAccountSkinDialogState : AccountManageIntent
 
 
@@ -347,6 +352,8 @@ class AccountManageViewModel @AssistedInject constructor(
             }
 
             is AccountManageIntent.OnSkinPicked -> onSkinPicked(intent)
+            is AccountManageIntent.OnCapePicked -> onCapePicked(intent.uri)
+            is AccountManageIntent.ApplyLocalCape -> applyLocalCape(intent.account, intent.file)
             is AccountManageIntent.ResetAccountSkinDialogState -> {
                 _accountSkinDialogState.update { AccountSkinDialogState() }
             }
@@ -429,6 +436,49 @@ class AccountManageViewModel @AssistedInject constructor(
                 it.copy(importingSkin = false)
             }
         }
+    }
+
+    /** 缓存并校验离线账号选择的披风图片 */
+    private fun onCapePicked(uri: Uri) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val cacheFile = File(PathManager.DIR_IMAGE_CACHE, "cape_pick_${UUID.randomUUID()}")
+            runCatching {
+                context.copyLocalFile(uri, cacheFile)
+                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(cacheFile.absolutePath, options)
+                isValidCapeSize(options.outWidth, options.outHeight)
+            }.onSuccess { valid ->
+                if (valid) {
+                    _accountSkinDialogState.update {
+                        it.copy(pendingCapeData = ChangeCape.LocalCape(cacheFile))
+                    }
+                } else {
+                    emitError(
+                        androidText(R.string.generic_warning),
+                        androidText(R.string.account_change_cape_invalid)
+                    )
+                }
+            }.onFailure { th ->
+                emitError(
+                    androidText(R.string.error_import_image),
+                    androidText(th.getMessageOrToString())
+                )
+            }
+        }
+    }
+
+    private fun applyLocalCape(account: Account, file: File?) {
+        TaskSystem.submitTask(Task.runTask(dispatcher = Dispatchers.IO, task = {
+            if (file != null) {
+                file.copyTo(account.getCapeFile(), overwrite = true)
+                FileUtils.deleteQuietly(file)
+            } else {
+                FileUtils.deleteQuietly(account.getCapeFile())
+            }
+            AccountsManager.refreshWardrobe()
+        }, onError = { th ->
+            emitError(androidText(R.string.error_import_image), androidText(th.getMessageOrToString()))
+        }))
     }
 
     /** 内部方法：发送错误通知 */

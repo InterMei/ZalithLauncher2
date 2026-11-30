@@ -786,6 +786,12 @@ private fun AccountSkinOperation(
                         AccountManageIntent.OnSkinPicked(uri)
                     )
                 },
+                onCapePicked = { uri ->
+                    actions.onIntent(AccountManageIntent.OnCapePicked(uri))
+                },
+                onApplyLocalCape = { file ->
+                    actions.onIntent(AccountManageIntent.ApplyLocalCape(account, file))
+                },
                 onDismissRequest = {
                     actions.onIntent(AccountManageIntent.ResetAccountSkinDialogState)
                     actions.onIntent(AccountManageIntent.UpdateAccountSkinOp(AccountSkinOperation.None))

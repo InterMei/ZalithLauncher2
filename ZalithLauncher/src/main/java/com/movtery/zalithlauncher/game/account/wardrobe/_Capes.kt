@@ -72,3 +72,6 @@ fun PlayerProfile.Cape.capeLocalRes(): Int? {
 
     return localeRes
 }
+/** 披风贴图尺寸：64x32 或其整数倍高清版 */
+fun isValidCapeSize(width: Int, height: Int): Boolean =
+    width >= 64 && width <= 1024 && width % 64 == 0 && width == height * 2
