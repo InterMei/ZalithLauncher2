@@ -1160,9 +1160,18 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                             )
                     )
                     .absoluteOffset {
-                        val area = inputArea ?: return@absoluteOffset IntOffset.Zero
+                        val area = inputArea
+                        if (area == null && vmViewModel.textInputMode != TextInputMode.ENABLE) {
+                            return@absoluteOffset IntOffset.Zero
+                        }
                         val imeHeight = imeInsets.getBottom(this@absoluteOffset)
-                        val bottomDistance = screenSize.height - area.bottom
+                        //没有输入框位置时按聊天栏处理：它贴着游戏画面底部
+                        //shortcut: 告示牌、铁砧等居中的输入框会被顶出屏幕，需要游戏提供输入框位置才能区分
+                        val bottomDistance = if (area != null) {
+                            screenSize.height - area.bottom
+                        } else {
+                            (screenSize.height - displaySize.height) / 2
+                        }
                         val bottomPadding = (imeHeight - bottomDistance).coerceAtLeast(0)
                         IntOffset(0, -bottomPadding)
                     },

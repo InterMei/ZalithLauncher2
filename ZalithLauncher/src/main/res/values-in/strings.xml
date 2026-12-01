@@ -1483,7 +1483,9 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• Galeri cape untuk akun offline\n• Waktu main dan log game terakhir di beranda\n• Export modpack diperbaiki\n• Dropdown versi diperbaiki</string>
+    <string name="home_changelog_content">• Model pemain besar dan bisa diputar\n• Screenshot terbaru di beranda\n• Tampilan cape diperbaiki\n• Chat dalam game naik di atas keyboard\n• Galeri cape untuk akun offline</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
+    <string name="home_screenshots">Screenshot Terbaru</string>
+    <string name="home_screenshots_none">Belum ada screenshot di versi ini</string>
 </resources>

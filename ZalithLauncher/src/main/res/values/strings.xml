@@ -3208,7 +3208,9 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• Cape gallery for offline accounts\n• Play time and last game log on home\n• Modpack export fixed\n• Version dropdown fixed</string>
+    <string name="home_changelog_content">• Big rotatable player model\n• Latest screenshots on home\n• Cape thumbnails fixed\n• In-game chat moves above the keyboard\n• Cape gallery for offline accounts</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
+    <string name="home_screenshots">Latest Screenshots</string>
+    <string name="home_screenshots_none">No screenshots yet for this version</string>
 </resources>

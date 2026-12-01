@@ -118,8 +118,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-private const val ContentWeight = 7f
-private const val ActionMenuWeight = 3f
+private const val ContentWeight = 6f
+private const val ActionMenuWeight = 4f
 
 /**
  * 操作菜单停泊槽位与屏幕边缘的间距
@@ -547,7 +547,7 @@ private fun PetModelContent(
         lightAzimuth = lightAzimuth,
         animation = PetAnimation.Idle,
         tapReaction = PetTapReaction.Interact,
-        dragYaw = false
+        dragYaw = true
     )
 }
 
@@ -573,6 +573,8 @@ private fun ActionMenuContent(
 
         PetModelContent(
             modifier = Modifier
+                //横向拖动旋转模型，长按不应拾起整个菜单
+                .actionMenuDragExclusion()
                 .fillMaxWidth()
                 .constrainAs(petModel) {
                     start.linkTo(parent.start)

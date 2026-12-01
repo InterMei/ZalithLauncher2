@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -94,6 +95,7 @@ fun CapeGalleryDialog(
             runCatching {
                 val text = GLOBAL_CLIENT.get(OFFICIAL_CAPES_URL).bodyAsText()
                 GLOBAL_JSON.decodeFromString<GalleryCapes>(text).data
+                    .map { it.copy(texture = it.texture?.replaceFirst("http://", "https://")) }
                     .filter { it.texture?.startsWith("https://") == true }
             }
         }
@@ -195,7 +197,8 @@ private fun CapeCell(cape: GalleryCape, onClick: () -> Unit) {
         Box(modifier = Modifier.height(96.dp), contentAlignment = Alignment.Center) {
             preview?.let {
                 Image(
-                    modifier = Modifier.fillMaxHeight(),
+                    //只给高度时宽度会停在贴图原始的几个像素
+                    modifier = Modifier.fillMaxHeight().aspectRatio(10f / 16f),
                     bitmap = it.asImageBitmap(),
                     contentDescription = name,
                     filterQuality = FilterQuality.None

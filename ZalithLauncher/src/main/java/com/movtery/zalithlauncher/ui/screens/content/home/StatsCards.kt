@@ -5,6 +5,12 @@
 package com.movtery.zalithlauncher.ui.screens.content.home
 
 import androidx.compose.foundation.background
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,9 +46,17 @@ import java.io.RandomAccessFile
 
 private fun hours(ms: Long) = "%.1f".format(ms / 3_600_000.0)
 
-/** 主页统计区：游戏时长、更新日志、最近一次游戏日志 */
+/** 主页统计区：游戏时长、更新日志、最近一次游戏日志、最近截图 */
 @Composable
 fun StatsCards() {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        StatsRow()
+        ScreenshotsCard()
+    }
+}
+
+@Composable
+private fun StatsRow() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -160,6 +174,60 @@ private fun LastLogCard() {
                 maxLines = 5,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+    }
+}
+
+/** 按修改时间取最新的截图 */
+internal fun latestScreenshots(dir: File, count: Int): List<File> =
+    dir.listFiles { file -> file.isFile && file.extension.equals("png", ignoreCase = true) }
+        ?.sortedByDescending { it.lastModified() }
+        ?.take(count)
+        .orEmpty()
+
+@Composable
+private fun ScreenshotsCard() {
+    val context = LocalContext.current
+    val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    val shots by produceState(emptyList<File>(), version) {
+        value = withContext(Dispatchers.IO) {
+            version?.let { latestScreenshots(File(it.getGameDir(), "screenshots"), 6) }.orEmpty()
+        }
+    }
+
+    BackgroundCard(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.home_screenshots),
+                style = MaterialTheme.typography.titleMedium
+            )
+            if (shots.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.home_screenshots_none),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+            shots.chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { shot ->
+                        AsyncImage(
+                            model = shot,
+                            contentDescription = shot.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .weight(1f)
+                                .aspectRatio(16f / 9f)
+                                .clip(MaterialTheme.shapes.medium)
+                                .clickable { shareFile(context, shot) }
+                        )
+                    }
+                    //不足一行时占位，保持缩略图大小一致
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
     }
 }
