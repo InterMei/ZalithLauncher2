@@ -581,7 +581,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         }
 
         setContent {
-            ZalithLauncherTheme {
+            //游戏中不做彩虹动画，避免额外重组影响帧率
+            ZalithLauncherTheme(animateRainbow = false) {
                 ObserveFullScreenSetting(RendererSettings.gameFullScreen.state)
                 //游戏内菜单切换“请求最高刷新率”后自动重应用策略
                 LaunchedEffect(RendererSettings.requestMaxRefreshRate.state) {

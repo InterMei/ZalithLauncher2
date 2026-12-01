@@ -365,6 +365,7 @@ private fun AccountAvatarRow(
         }
 
         Column(
+            modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(textSpacer)
         ) {
@@ -380,6 +381,11 @@ private fun AccountAvatarRow(
                 )
             }
         }
+
+        Icon(
+            painter = painterResource(R.drawable.ic_arrow_right_rounded),
+            contentDescription = null
+        )
     }
 }
 
@@ -524,9 +530,13 @@ private fun VersionsContent(
                         text = version.getVersionName(),
                         style = MaterialTheme.typography.labelMedium,
                     )
-                    if (version.isValid()) {
+                    //简介与版本名内容相同时不重复显示
+                    val summary = if (version.isValid()) version.getVersionSummary() else null
+                    if (summary != null && summary.filter(Char::isLetterOrDigit) !=
+                        version.getVersionName().filter(Char::isLetterOrDigit)
+                    ) {
                         MarqueeText(
-                            text = version.getVersionSummary(),
+                            text = summary,
                             style = MaterialTheme.typography.labelSmall,
                         )
                     }
@@ -643,10 +653,10 @@ private fun ActionMenuContent(
                     end.linkTo(parent.end)
                     bottom.linkTo(anchor = parent.bottom)
                 },
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            val accShape = rememberSettingsCardShape(CardPosition.Top)
-            val bottomShape = rememberSettingsCardShape(CardPosition.Bottom)
+            val accShape = MaterialTheme.shapes.large
+            val bottomShape = MaterialTheme.shapes.large
 
             BackgroundCard(
                 modifier = Modifier
@@ -697,56 +707,51 @@ private fun ActionMenuContent(
                         )
                     }
                 } else {
-                    // 版本图标
-                    version?.let {
-                        BackgroundCard(
-                            modifier = Modifier.fillMaxHeight(),
-                            shape = rememberSettingsCardShape(CardPosition.BottomStart),
+                    //图标、版本名与启动按钮放在同一张卡片里
+                    BackgroundCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = bottomShape,
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxHeight()
-                                    .clickable(onClick = toVersionSettingsScreen)
-                                    .padding(start = 12.dp, end = 8.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CutoutBox(
-                                    modifier = Modifier.size(30.dp),
-                                    cutoutRadius = 16.dp,
-                                    overlayAlignment = Alignment.BottomEnd,
-                                    overlay = {
-                                        Icon(
-                                            modifier = Modifier.size(16.dp),
-                                            painter = painterResource(R.drawable.ic_settings_filled),
-                                            contentDescription = stringResource(R.string.versions_manage_settings)
+                            version?.let {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .clickable(onClick = toVersionSettingsScreen)
+                                        .padding(start = 12.dp, end = 4.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CutoutBox(
+                                        modifier = Modifier.size(30.dp),
+                                        cutoutRadius = 16.dp,
+                                        overlayAlignment = Alignment.BottomEnd,
+                                        overlay = {
+                                            Icon(
+                                                modifier = Modifier.size(16.dp),
+                                                painter = painterResource(R.drawable.ic_settings_filled),
+                                                contentDescription = stringResource(R.string.versions_manage_settings)
+                                            )
+                                        }
+                                    ) {
+                                        VersionIconImage(
+                                            modifier = Modifier.fillMaxSize(),
+                                            version = version,
                                         )
                                     }
-                                ) {
-                                    VersionIconImage(
-                                        modifier = Modifier.fillMaxSize(),
-                                        version = version,
-                                    )
                                 }
                             }
+                            VersionsContent(
+                                modifier = Modifier.weight(1f),
+                                version = version,
+                                onLaunchGame = onLaunchGame,
+                                toVersionManageScreen = toVersionManageScreen,
+                            )
                         }
-                    }
-
-                    BackgroundCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        shape = if (version == null) {
-                            bottomShape
-                        } else {
-                            rememberSettingsCardShape(CardPosition.BottomEnd)
-                        },
-                    ) {
-                        VersionsContent(
-                            modifier = Modifier.fillMaxWidth(),
-                            version = version,
-                            onLaunchGame = onLaunchGame,
-                            toVersionManageScreen = toVersionManageScreen,
-                        )
                     }
                 }
             }

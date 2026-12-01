@@ -1483,7 +1483,7 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• FPS langsung di beranda\n• Layar log lebih rapi\n• Bisa pilih font</string>
+    <string name="home_changelog_content">• 3 tema warna baru\n• Grid di editor kontrol\n• Kartu akun lebih rapi</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
     <string name="home_screenshots">Screenshot Terbaru</string>
@@ -1503,4 +1503,8 @@
     <string name="unofficial_build">Versi modifikasi tidak resmi</string>
     <string name="settings_launcher_font_title">Font</string>
     <string name="app_font_default">Bawaan</string>
+    <string name="theme_color_sakura">Sakura</string>
+    <string name="theme_color_emerald">Zamrud</string>
+    <string name="theme_color_rainbow">Pelangi</string>
+    <string name="control_editor_menu_show_grid">Tampilkan Grid</string>
 </resources>

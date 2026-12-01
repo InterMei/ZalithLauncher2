@@ -3208,7 +3208,7 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• Live FPS on home\n• Neater log screen\n• Choose your font</string>
+    <string name="home_changelog_content">• 3 new color themes\n• Grid in control editor\n• Neater account cards</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
@@ -3236,4 +3236,12 @@
     <string name="app_font_monospace" translatable="false">Monospace</string>
     <string name="app_font_cursive" translatable="false">Cursive</string>
     <string name="unofficial_build">Unofficial modified version</string>
+    <!-- Pink color theme -->
+    <string name="theme_color_sakura">Sakura</string>
+    <!-- Green color theme -->
+    <string name="theme_color_emerald">Emerald</string>
+    <!-- Color theme whose accent color keeps changing -->
+    <string name="theme_color_rainbow">Rainbow</string>
+    <!-- Switch that shows an alignment grid in the control editor -->
+    <string name="control_editor_menu_show_grid">Show Grid</string>
 </resources>

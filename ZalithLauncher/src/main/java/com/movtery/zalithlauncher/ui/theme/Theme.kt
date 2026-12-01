@@ -18,6 +18,11 @@
 
 package com.movtery.zalithlauncher.ui.theme
 
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.material3.ColorScheme
@@ -601,6 +606,25 @@ private fun customDark(
     )
 }
 
+/**
+ * 彩虹主题的色相，每半秒前进 6°，约 30 秒一圈；页面不可见时暂停
+ * shortcut: 每一步都会整体换色并重组界面，若低端机掉帧就改为更长的间隔
+ */
+@Composable
+private fun rememberRainbowHue(active: Boolean): Float {
+    var step by remember { mutableIntStateOf(45) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(active, lifecycleOwner) {
+        if (active) lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                delay(500)
+                step = (step + 1) % 60
+            }
+        }
+    }
+    return step * 6f
+}
+
 @Composable
 fun ZalithLauncherTheme(
     darkTheme: Boolean = isLauncherInDarkTheme(),
@@ -608,16 +632,18 @@ fun ZalithLauncherTheme(
     dynamicColor: Boolean = true,
     backgroundViewModel: BackgroundViewModel? = null,
     festivals: List<Festival> = emptyList(),
+    animateRainbow: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorTheme = LauncherSettings.launcherColorTheme.state
+    val rainbowHue = rememberRainbowHue(animateRainbow && colorTheme == ColorThemeType.RAINBOW)
     val customColorInt = LauncherSettings.launcherCustomColor.state
     val customColor = Color(customColorInt)
     val customPaletteStyle = LauncherSettings.launcherCustomPaletteStyle.state
 
     val context = LocalContext.current
 
-    val targetColorScheme = remember(darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle) {
+    val targetColorScheme = remember(darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle, rainbowHue) {
         when {
             dynamicColor && colorTheme == ColorThemeType.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -631,6 +657,9 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldDark
                 ColorThemeType.URBAN_ASH -> urbanAshDark
                 ColorThemeType.VERDANT_DAWN -> verdantDawnDark
+                ColorThemeType.SAKURA -> customDark(Color(0xFFFF4D8D), PaletteStyle.Vibrant)
+                ColorThemeType.EMERALD -> customDark(Color(0xFF00B873), PaletteStyle.Vibrant)
+                ColorThemeType.RAINBOW -> customDark(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customDark(
                     color = customColor,
                     style = customPaletteStyle
@@ -646,6 +675,9 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldLight
                 ColorThemeType.URBAN_ASH -> urbanAshLight
                 ColorThemeType.VERDANT_DAWN -> verdantDawnLight
+                ColorThemeType.SAKURA -> customLight(Color(0xFFFF4D8D), PaletteStyle.Vibrant)
+                ColorThemeType.EMERALD -> customLight(Color(0xFF00B873), PaletteStyle.Vibrant)
+                ColorThemeType.RAINBOW -> customLight(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customLight(
                     color = customColor,
                     style = customPaletteStyle

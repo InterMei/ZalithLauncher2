@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
@@ -113,6 +116,10 @@ fun BoxWithConstraintsScope.ControlEditor(
                 previewHideLayerWhen = viewModel.previewHideLayerWhen,
             )
         } else {
+            //网格画在控件下层，启动器与游戏内的编辑器共用
+            if (GameUiSettings.editorShowGrid.state) {
+                EditorGrid(modifier = Modifier.fillMaxSize())
+            }
             ControlEditorLayer(
                 observedLayout = viewModel.observableLayout,
                 selectedWidget = viewModel.selectedWidget?.data,
@@ -337,5 +344,27 @@ private fun ActionButton(
                 style = MaterialTheme.typography.labelLarge
             )
         }
+    }
+}
+
+/** 从屏幕中心向外画网格，中线高亮，左右上下对称 */
+@Composable
+private fun EditorGrid(modifier: Modifier = Modifier) {
+    val line = Color.Gray.copy(alpha = 0.4f)
+    val axis = MaterialTheme.colorScheme.primary
+    Canvas(modifier = modifier) {
+        val cell = 24.dp.toPx()
+        var x = center.x % cell
+        while (x < size.width) {
+            drawLine(line, Offset(x, 0f), Offset(x, size.height))
+            x += cell
+        }
+        var y = center.y % cell
+        while (y < size.height) {
+            drawLine(line, Offset(0f, y), Offset(size.width, y))
+            y += cell
+        }
+        drawLine(axis, Offset(center.x, 0f), Offset(center.x, size.height), strokeWidth = 2.dp.toPx())
+        drawLine(axis, Offset(0f, center.y), Offset(size.width, center.y), strokeWidth = 2.dp.toPx())
     }
 }

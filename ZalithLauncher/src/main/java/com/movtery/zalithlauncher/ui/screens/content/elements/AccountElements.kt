@@ -375,62 +375,33 @@ fun AccountItem(
                     )
                 }
 
-                //更多操作
-                var menuExpanded by remember { mutableStateOf(false) }
-                Box {
-                    IconButton(onClick = { menuExpanded = true }) {
-                        Icon(
-                            modifier = Modifier.size(24.dp),
-                            painter = painterResource(R.drawable.ic_more_vert),
-                            contentDescription = stringResource(R.string.generic_more)
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = menuExpanded,
-                        onDismissRequest = { menuExpanded = false },
-                        shape = MaterialTheme.shapes.large,
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.account_wardrobe)) },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_checkroom),
-                                    contentDescription = null
-                                )
-                            },
-                            enabled = account.isSkinChangeAllowed(),
-                            onClick = {
-                                menuExpanded = false
-                                openChangeSkinDialog()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.account_local_uuid_copy)) },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_copy_all_outlined),
-                                    contentDescription = null
-                                )
-                            },
-                            onClick = {
-                                menuExpanded = false
-                                onCopyUUID()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.generic_delete)) },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_delete_outlined),
-                                    contentDescription = null
-                                )
-                            },
-                            onClick = {
-                                menuExpanded = false
-                                onDeleteClick()
-                            }
-                        )
-                    }
+                IconButton(
+                    onClick = openChangeSkinDialog,
+                    enabled = account.isSkinChangeAllowed()
+                ) {
+                    Icon(
+                        modifier = Modifier.size(24.dp),
+                        painter = painterResource(R.drawable.ic_checkroom),
+                        contentDescription = stringResource(R.string.account_wardrobe)
+                    )
+                }
+                IconButton(
+                    onClick = onCopyUUID
+                ) {
+                    Icon(
+                        modifier = Modifier.size(24.dp),
+                        painter = painterResource(R.drawable.ic_copy_all_outlined),
+                        contentDescription = stringResource(R.string.account_local_uuid_copy)
+                    )
+                }
+                IconButton(
+                    onClick = onDeleteClick
+                ) {
+                    Icon(
+                        modifier = Modifier.size(24.dp),
+                        painter = painterResource(R.drawable.ic_delete_outlined),
+                        contentDescription = stringResource(R.string.generic_delete)
+                    )
                 }
             }
         }

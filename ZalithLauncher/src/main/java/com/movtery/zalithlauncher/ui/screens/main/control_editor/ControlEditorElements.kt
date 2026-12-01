@@ -515,6 +515,18 @@ private fun EditorMenuContent(
             Spacer(modifier = Modifier.height(8.dp))
         }
 
+        //对齐网格
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.control_editor_menu_show_grid),
+                switch = GameUiSettings.editorShowGrid.state,
+                onSwitch = { GameUiSettings.editorShowGrid.save(it) },
+                color = color,
+                contentColor = contentColor,
+            )
+        }
+
         //控件吸附
         item {
             MenuSwitchButton(

@@ -184,6 +184,9 @@ fun LauncherSettingsScreen(
                                 ColorThemeType.VERDANTFIELD -> stringResource(R.string.theme_color_verdant_field)
                                 ColorThemeType.URBAN_ASH -> stringResource(R.string.theme_color_urban_ash)
                                 ColorThemeType.VERDANT_DAWN -> stringResource(R.string.theme_color_verdant_dawn)
+                                ColorThemeType.SAKURA -> stringResource(R.string.theme_color_sakura)
+                                ColorThemeType.EMERALD -> stringResource(R.string.theme_color_emerald)
+                                ColorThemeType.RAINBOW -> stringResource(R.string.theme_color_rainbow)
                                 ColorThemeType.CUSTOM -> stringResource(R.string.generic_custom)
                             }
                         },

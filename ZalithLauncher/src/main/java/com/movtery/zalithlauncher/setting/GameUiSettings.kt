@@ -95,6 +95,11 @@ object GameUiSettings : SettingsRegistry() {
     val controlsOpacity = intSetting("controlsOpacity", 100, 0..100)
 
     /**
+     * 控件编辑器中显示对齐网格
+     */
+    val editorShowGrid = boolSetting("editorShowGrid", false)
+
+    /**
      * 控制布局编辑器：是否开启控件吸附功能
      */
     val editorEnableWidgetSnap = boolSetting("editorEnableWidgetSnap", true)
