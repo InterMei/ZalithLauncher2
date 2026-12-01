@@ -234,7 +234,12 @@ class ActionMenuDragState(
      */
     fun landingOf(side: ActionMenuSide): Offset {
         val physicallyLeft = if (isRtl) side == ActionMenuSide.END else side == ActionMenuSide.START
-        val x = if (physicallyLeft) outerPaddingPx else parentWidthPx - menuSpanPx
+        val x = when {
+            //卡片宽度为 menuSpanPx - outerPaddingPx
+            side == ActionMenuSide.CENTER -> (parentWidthPx - menuSpanPx + outerPaddingPx) / 2f
+            physicallyLeft -> outerPaddingPx
+            else -> parentWidthPx - menuSpanPx
+        }
         return Offset(x, outerPaddingPx)
     }
 
@@ -265,13 +270,7 @@ class ActionMenuDragState(
         if (!floating) return
         val finger = position - parentOrigin
         cardPosition = cardPositionAtGrab + (finger - fingerAtGrab)
-        //以手指位置是否处于屏幕物理左半侧来判断预览停泊侧
-        val physicalLeft = finger.x < parentWidthPx / 2f
-        val side = if (isRtl) {
-            if (physicalLeft) ActionMenuSide.END else ActionMenuSide.START
-        } else {
-            if (physicalLeft) ActionMenuSide.START else ActionMenuSide.END
-        }
+        val side = sideAt(finger.x, parentWidthPx, isRtl)
         if (side != previewSide) {
             previewSide = side
             animatePreviewTo(previewShiftTargetOf(side))
@@ -328,6 +327,8 @@ class ActionMenuDragState(
      */
     private fun previewShiftTargetOf(side: ActionMenuSide): Float = when {
         side == dockedSide -> 0f
+        //进出居中时内容区整体换布局，不做平移预览
+        side == ActionMenuSide.CENTER || dockedSide == ActionMenuSide.CENTER -> 0f
         dockedSide == ActionMenuSide.END -> menuSpanPx
         else -> -menuSpanPx
     }
@@ -337,4 +338,11 @@ class ActionMenuDragState(
             previewShift.animateTo(target, previewSpec)
         }
     }
+}
+
+/** 按手指所在的屏幕三等分决定停泊位置 */
+internal fun sideAt(x: Float, width: Float, isRtl: Boolean): ActionMenuSide = when {
+    x < width / 3f -> if (isRtl) ActionMenuSide.END else ActionMenuSide.START
+    x > width * 2f / 3f -> if (isRtl) ActionMenuSide.START else ActionMenuSide.END
+    else -> ActionMenuSide.CENTER
 }

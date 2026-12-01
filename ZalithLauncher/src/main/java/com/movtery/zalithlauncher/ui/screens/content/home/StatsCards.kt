@@ -4,21 +4,25 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview
+import com.movtery.zalithlauncher.setting.launcherMMKV
+import com.movtery.zalithlauncher.game.renderer.Renderers
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.background
 import coil3.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -46,93 +50,154 @@ import java.io.RandomAccessFile
 
 private fun hours(ms: Long) = "%.1f".format(ms / 3_600_000.0)
 
-/** 主页统计区：游戏时长、更新日志、最近一次游戏日志、最近截图 */
+/** 最近一次游戏的帧率，由游戏进程写入 */
+const val LAST_GAME_FPS_KEY = "last_game_fps"
+
+/** 回到主页时让卡片重新读取数据 */
 @Composable
-fun StatsCards() {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StatsRow()
-        ScreenshotsCard()
+private fun rememberResumeCount(): Int {
+    var count by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        count++
+        onPauseOrDispose { }
+    }
+    return count
+}
+
+/** 主页统计区：左右两列刚好填满给定高度 */
+@Composable
+fun StatsCards(modifier: Modifier = Modifier) {
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StatsStartColumn(modifier = Modifier.weight(1f).fillMaxHeight())
+        StatsEndColumn(modifier = Modifier.weight(1f).fillMaxHeight())
     }
 }
 
+/** 游戏时长、渲染器/内存/帧率 */
 @Composable
-private fun StatsRow() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Max),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        PlayTimeCard(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-        )
+fun StatsStartColumn(modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PlayTimeCard(modifier = Modifier.weight(1f).fillMaxWidth())
+        SystemInfoCard(modifier = Modifier.weight(1f).fillMaxWidth())
+    }
+}
+
+/** 更新日志、游戏日志、截图 */
+@Composable
+fun StatsEndColumn(modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChangelogCard(modifier = Modifier.weight(1.2f).fillMaxWidth())
+        LastLogCard(modifier = Modifier.weight(1f).fillMaxWidth())
+        ScreenshotsCard(modifier = Modifier.weight(1f).fillMaxWidth())
+    }
+}
+
+/** 紧凑卡片：标题 + 内容，超出部分裁掉 */
+@Composable
+private fun StatCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val body: @Composable ColumnScope.() -> Unit = {
         Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            ChangelogCard()
-            LastLogCard()
+            Text(text = title, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+            content()
         }
+    }
+    //不可点击的卡片不能用禁用态代替，否则文字会变淡
+    if (onClick == null) {
+        BackgroundCard(modifier = modifier, shape = MaterialTheme.shapes.large, content = body)
+    } else {
+        BackgroundCard(modifier = modifier, shape = MaterialTheme.shapes.large, onClick = onClick, content = body)
     }
 }
 
 @Composable
 private fun PlayTimeCard(modifier: Modifier = Modifier) {
-    val days = remember { PlayTimeRepository.lastDays(7) }
-    val times = remember(days) { days.map(PlayTimeRepository::getPlayTime) }
+    val resumed = rememberResumeCount()
+    val days = remember(resumed) { PlayTimeRepository.lastDays(7) }
+    val times = remember(days, resumed) { days.map(PlayTimeRepository::getPlayTime) }
     val max = times.max().coerceAtLeast(1L)
 
-    BackgroundCard(modifier = modifier, shape = MaterialTheme.shapes.extraLarge) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+    StatCard(title = stringResource(R.string.home_stats_today, hours(times.last())), modifier = modifier) {
+        //柱状图占用剩余高度
+        Row(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(
-                text = stringResource(R.string.home_stats_today, hours(times.last())),
-                style = MaterialTheme.typography.titleLarge
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom
-            ) {
-                days.zip(times).forEach { (day, time) ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(text = hours(time), style = MaterialTheme.typography.labelSmall)
+            days.zip(times).forEach { (day, time) ->
+                Column(
+                    modifier = Modifier.fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.BottomCenter
+                    ) {
                         Box(
                             modifier = Modifier
-                                .width(20.dp)
-                                .height((4 + 56 * time / max).toInt().dp)
+                                .width(14.dp)
+                                .fillMaxHeight((time.toFloat() / max).coerceAtLeast(0.05f))
                                 .background(MaterialTheme.colorScheme.primary, MaterialTheme.shapes.extraSmall)
                         )
-                        //MM-dd
-                        Text(text = day.substring(5), style = MaterialTheme.typography.labelSmall)
                     }
+                    //只显示日期
+                    Text(text = day.substring(8), style = MaterialTheme.typography.labelSmall)
                 }
             }
-            Text(
-                text = stringResource(R.string.home_stats_play_time),
-                style = MaterialTheme.typography.labelMedium
-            )
         }
     }
 }
 
 @Composable
-private fun ChangelogCard() {
-    BackgroundCard(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
-        Column(modifier = Modifier.padding(16.dp)) {
+private fun SystemInfoCard(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val resumed = rememberResumeCount()
+    val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+
+    val renderer = remember(version, resumed) {
+        Renderers.init()
+        val id = version?.getRenderer()
+        val renderers = Renderers.getRenderers()
+        //与启动时一致：找不到所选渲染器时回落到第一个
+        (renderers.find { it.getUniqueIdentifier() == id } ?: renderers.firstOrNull())?.getRendererName()
+    }
+    val allocated = remember(version, resumed) { version?.getRamAllocation(context) }
+    val fps = remember(resumed) { launcherMMKV().getInt(LAST_GAME_FPS_KEY, 0) }
+
+    StatCard(title = renderer ?: "-", modifier = modifier) {
+        Text(
+            text = stringResource(R.string.home_last_fps, if (fps > 0) fps.toString() else "-"),
+            style = MaterialTheme.typography.labelMedium
+        )
+        allocated?.let {
             Text(
-                text = stringResource(R.string.home_changelog_title),
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                text = stringResource(R.string.home_changelog_content),
-                style = MaterialTheme.typography.bodySmall
+                text = stringResource(R.string.home_game_ram, it),
+                style = MaterialTheme.typography.labelMedium
             )
         }
+        //设备内存占用
+        MemoryPreview(
+            modifier = Modifier.fillMaxWidth(),
+            textStyle = MaterialTheme.typography.labelSmall,
+            usedText = { used, total -> "RAM ${used.toInt()}/${total.toInt()}MB" }
+        )
+    }
+}
+
+@Composable
+private fun ChangelogCard(modifier: Modifier = Modifier) {
+    StatCard(title = stringResource(R.string.home_changelog_title), modifier = modifier) {
+        Text(
+            text = stringResource(R.string.home_changelog_content),
+            style = MaterialTheme.typography.labelSmall,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -148,33 +213,26 @@ private fun readTail(file: File, bytes: Int = 1024): String = runCatching {
 }.getOrDefault("")
 
 @Composable
-private fun LastLogCard() {
+private fun LastLogCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
-    val log by produceState<Pair<File, String>?>(null, version) {
+    val log by produceState<Pair<File, String>?>(null, version, resumed) {
         value = withContext(Dispatchers.IO) {
             version?.getLatestLog()?.takeIf { it.exists() }?.let { it to readTail(it) }
         }
     }
 
-    BackgroundCard(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        enabled = log != null,
-        onClick = { log?.let { shareFile(context, it.first) } }
+    StatCard(
+        title = stringResource(R.string.home_last_log),
+        modifier = modifier,
+        onClick = log?.let { { shareFile(context, it.first) } }
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(R.string.home_last_log),
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                text = log?.second ?: stringResource(R.string.home_last_log_none),
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        Text(
+            text = log?.second ?: stringResource(R.string.home_last_log_none),
+            style = MaterialTheme.typography.labelSmall,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -186,47 +244,41 @@ internal fun latestScreenshots(dir: File, count: Int): List<File> =
         .orEmpty()
 
 @Composable
-private fun ScreenshotsCard() {
+private fun ScreenshotsCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
-    val shots by produceState(emptyList<File>(), version) {
+    val shots by produceState(emptyList<File>(), version, resumed) {
         value = withContext(Dispatchers.IO) {
-            version?.let { latestScreenshots(File(it.getGameDir(), "screenshots"), 6) }.orEmpty()
+            version?.let { latestScreenshots(File(it.getGameDir(), "screenshots"), 3) }.orEmpty()
         }
     }
 
-    BackgroundCard(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+    StatCard(title = stringResource(R.string.home_screenshots), modifier = modifier) {
+        if (shots.isEmpty()) {
             Text(
-                text = stringResource(R.string.home_screenshots),
-                style = MaterialTheme.typography.titleMedium
+                text = stringResource(R.string.home_screenshots_none),
+                style = MaterialTheme.typography.labelSmall
             )
-            if (shots.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.home_screenshots_none),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            shots.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { shot ->
-                        AsyncImage(
-                            model = shot,
-                            contentDescription = shot.name,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(16f / 9f)
-                                .clip(MaterialTheme.shapes.medium)
-                                .clickable { shareFile(context, shot) }
-                        )
-                    }
-                    //不足一行时占位，保持缩略图大小一致
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                shots.forEach { shot ->
+                    AsyncImage(
+                        model = shot,
+                        contentDescription = shot.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(MaterialTheme.shapes.small)
+                            .clickable { shareFile(context, shot) }
+                    )
                 }
+                //不足三张时占位，保持缩略图大小一致
+                repeat(3 - shots.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }

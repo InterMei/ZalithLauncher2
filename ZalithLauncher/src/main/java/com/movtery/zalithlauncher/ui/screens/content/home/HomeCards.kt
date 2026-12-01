@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,6 +54,9 @@ val CardIconShape = RoundedCornerShape(percent = 28)
  * 主页卡片注册表
  */
 object HomeCards {
+    /** 统计区系统卡片的 id */
+    const val STATS_CARD_ID = "system_stats"
+
     /** 版本卡片的类型 id */
     const val VERSION_CARD_TYPE_ID = "version_card"
 
@@ -97,7 +101,7 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
-        add(SystemCard(id = "system_stats") { StatsCards() })
+        add(SystemCard(id = STATS_CARD_ID) { StatsCards(Modifier.fillMaxSize()) })
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }

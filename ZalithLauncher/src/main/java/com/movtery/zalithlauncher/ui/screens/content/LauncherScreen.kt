@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.ui.screens.content.home.StatsEndColumn
+import com.movtery.zalithlauncher.ui.screens.content.home.StatsStartColumn
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -194,7 +196,35 @@ fun LauncherScreen(
             }
 
             // 内容区域
-            Row(modifier = Modifier.fillMaxSize()) {
+            if (dockedSide == ActionMenuSide.CENTER) {
+                //居中时统计卡片分列两侧；用户网格卡片在此布局下不组合，避免按窄宽度改写其布局
+                val ctx = rememberAnimatedContext(isVisible = isVisible)
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .guideNode(
+                            key = GuideKeys.Main.Step.CardTip,
+                            holeShape = RectangleShape
+                        )
+                        .animated(ctx)
+                        .padding(vertical = ActionMenuOuterPadding)
+                ) {
+                    val sideWeight = ContentWeight / 2f
+                    StatsStartColumn(
+                        modifier = Modifier
+                            .weight(sideWeight)
+                            .fillMaxHeight()
+                            .padding(start = ActionMenuOuterPadding)
+                    )
+                    Spacer(modifier = Modifier.weight(ActionMenuWeight))
+                    StatsEndColumn(
+                        modifier = Modifier
+                            .weight(sideWeight)
+                            .fillMaxHeight()
+                            .padding(end = ActionMenuOuterPadding)
+                    )
+                }
+            } else Row(modifier = Modifier.fillMaxSize()) {
                 // ActionMenu 对接到了 Start，留出空位
                 if (dockedSide == ActionMenuSide.START) {
                     Spacer(modifier = Modifier.weight(ActionMenuWeight))
@@ -517,6 +547,8 @@ private fun PetModelContent(
     // 偏航角符号与停泊侧相反，让模型面向屏幕内容一侧
     val (yaw, lightAzimuth) = remember(dockedSide, isRtl) {
         fun sum(base: Float): Float {
+            //居中时正面朝向屏幕
+            if (dockedSide == ActionMenuSide.CENTER) return 0f
             return ((if (dockedSide == ActionMenuSide.START) base else -base) * (if (isRtl) -1 else 1))
         }
         Math.toRadians(sum(35f).toDouble()).toFloat() to sum(20f)

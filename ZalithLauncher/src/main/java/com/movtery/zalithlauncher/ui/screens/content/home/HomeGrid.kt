@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -192,7 +194,7 @@ fun HomeGrid(
         }
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .onGloballyPositioned { coordinates ->
@@ -202,10 +204,13 @@ fun HomeGrid(
                 )
             }
     ) {
+        //统计区刚好占满一屏
+        val statsHeight = maxHeight - 24.dp
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(scrollState)
+                //只有用户自己添加了卡片时才需要滚动
+                .verticalScroll(scrollState, enabled = state.cards.isNotEmpty())
                 .padding(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -219,7 +224,14 @@ fun HomeGrid(
                 ) {
                     systemCards.forEach { systemCard ->
                         key(systemCard.id) {
-                            Box(modifier = Modifier.padding(horizontal = 6.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(horizontal = 6.dp)
+                                    .then(
+                                        if (systemCard.id == HomeCards.STATS_CARD_ID) Modifier.height(statsHeight)
+                                        else Modifier
+                                    )
+                            ) {
                                 systemCard.content()
                             }
                         }

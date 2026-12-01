@@ -92,6 +92,8 @@ jobs:
       - name: Build APK for ${{ matrix.arch }}
         run: |
           chmod +x gradlew
+          # plugin repositories fail now and then; resolve them with retries before the real build
+          for i in 1 2 3; do ./gradlew help -q -Darch=${{ matrix.arch }} && break; sleep 30; done
           ./gradlew ZalithLauncher:assemble${{ inputs.variant }} -Darch=${{ matrix.arch }}
 
       - name: Upload Release APK for ${{ matrix.arch }}

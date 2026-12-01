@@ -25,5 +25,7 @@ enum class ActionMenuSide {
     /** 停泊于阅读方向起始侧 */
     START,
     /** 停泊于阅读方向末尾侧 */
-    END
+    END,
+    /** 居中，统计卡片分列两侧 */
+    CENTER
 }
