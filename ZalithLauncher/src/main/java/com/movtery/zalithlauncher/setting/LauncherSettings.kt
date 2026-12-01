@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.setting
 
+import com.movtery.zalithlauncher.setting.enums.AnimationEasing
 import android.os.Build
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -79,6 +80,11 @@ object LauncherSettings : SettingsRegistry() {
      * 动画速度
      */
     val launcherAnimateSpeedLevel = intSetting("launcherAnimateSpeedLevel", 10, 1..30)
+
+    /**
+     * 界面进场动画样式
+     */
+    val launcherAnimateEasing = enumSetting("launcherAnimateEasing", AnimationEasing.DEFAULT)
 
     /**
      * 主界面操作菜单的停泊侧

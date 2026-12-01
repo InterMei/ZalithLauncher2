@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.setting.enums.AnimationEasing
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -336,6 +337,16 @@ fun LauncherSettingsScreen(
                         unit = LauncherSettings.launcherSwapAnimEnabled,
                         title = stringResource(R.string.settings_launcher_swap_anim_enabled_title),
                         summary = stringResource(R.string.settings_launcher_swap_anim_enabled_summary)
+                    )
+
+                    ListSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherAnimateEasing,
+                        items = AnimationEasing.entries,
+                        title = stringResource(R.string.settings_launcher_animate_easing_title),
+                        getItemText = { stringResource(it.nameRes) },
+                        enabled = LauncherSettings.launcherSwapAnimEnabled.state
                     )
 
                     IntSliderSettingsCard(

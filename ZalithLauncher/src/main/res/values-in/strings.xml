@@ -1483,13 +1483,21 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• Beranda ringkas tanpa scroll\n• Renderer, RAM, dan FPS di beranda\n• Menu pemain bisa digeser ke tengah\n• Ikon dengan + emas\n• Chat naik hanya untuk T dan /</string>
+    <string name="home_changelog_content">• Gaya animasi UI baru\n• Perbaikan FPS mentok 60\n• Beranda ringkas tanpa scroll\n• Renderer, RAM, dan FPS di beranda\n• Menu pemain bisa digeser ke tengah</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
     <string name="home_screenshots">Screenshot Terbaru</string>
     <string name="home_screenshots_none">Belum ada screenshot di versi ini</string>
     <string name="home_last_fps">FPS game terakhir: %s</string>
     <string name="home_game_ram">RAM game: %d MB</string>
+    <string name="settings_launcher_animate_easing_title">Gaya Animasi UI</string>
+    <string name="animation_easing_default">Bawaan</string>
+    <string name="animation_easing_back">Back</string>
+    <string name="animation_easing_bounce">Bounce</string>
+    <string name="animation_easing_elastic">Elastic</string>
+    <string name="animation_easing_in">Ease-in</string>
+    <string name="animation_easing_out">Ease-out</string>
+    <string name="animation_easing_in_out">Ease-in-out</string>
     <string name="game_menu_option_switch_renderer">Tampilan Renderer</string>
     <string name="unofficial_build">Versi modifikasi tidak resmi</string>
 </resources>

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import androidx.compose.animation.core.DurationBasedAnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.TweenSpec
@@ -46,7 +47,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.utils.animation.EaseOutFluent
-import com.movtery.zalithlauncher.utils.animation.EnterTranslateEasing
 import com.movtery.zalithlauncher.utils.animation.SwapTimeline
 
 /**
@@ -164,7 +164,7 @@ private fun swapAnimateProgressAsState(
         tween(
             durationMillis = SwapTimeline.swapTime(SwapTimeline.ENTER_ITEM),
             delayMillis = SwapTimeline.enterStagger(index) + SwapTimeline.swapTime(extraDelayMillis),
-            easing = EnterTranslateEasing
+            easing = LauncherSettings.launcherAnimateEasing.state.easing
         )
     } else {
         tween(
