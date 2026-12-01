@@ -1125,6 +1125,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         val layout = operation as? VMOperation.Layout
         val inputArea = layout?.session?.handler?.inputArea?.collectAsStateWithLifecycle()?.value
         val density = LocalDensity.current
+        val chatOpen by ZLBridgeStates.chatOpen.collectAsStateWithLifecycle()
 
         BoxWithConstraints(
             modifier = Modifier
@@ -1160,18 +1161,12 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                             )
                     )
                     .absoluteOffset {
-                        val area = inputArea
-                        if (area == null && vmViewModel.textInputMode != TextInputMode.ENABLE) {
-                            return@absoluteOffset IntOffset.Zero
-                        }
+                        //只有聊天栏打开时才上移，背包等其他界面保持原位
+                        if (!chatOpen) return@absoluteOffset IntOffset.Zero
                         val imeHeight = imeInsets.getBottom(this@absoluteOffset)
-                        //没有输入框位置时按聊天栏处理：它贴着游戏画面底部
-                        //shortcut: 告示牌、铁砧等居中的输入框会被顶出屏幕，需要游戏提供输入框位置才能区分
-                        val bottomDistance = if (area != null) {
-                            screenSize.height - area.bottom
-                        } else {
-                            (screenSize.height - displaySize.height) / 2
-                        }
+                        //没有输入框位置时，聊天栏贴着游戏画面底部
+                        val bottomDistance = inputArea?.let { screenSize.height - it.bottom }
+                            ?: ((screenSize.height - displaySize.height) / 2)
                         val bottomPadding = (imeHeight - bottomDistance).coerceAtLeast(0)
                         IntOffset(0, -bottomPadding)
                     },

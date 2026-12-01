@@ -18,6 +18,9 @@
 
 package com.movtery.zalithlauncher.bridge
 
+import com.movtery.inputmap.keycodes.OPEN_CHAT
+import com.movtery.inputmap.keycodes.OPEN_CHAT_VALUE
+import com.movtery.zalithlauncher.game.keycodes.mapToKeycode
 import androidx.compose.ui.input.pointer.PointerIcon
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +40,31 @@ object ZLBridgeStates {
     fun changeCursorMode(mode: Int) {
         require(mode in 0..1)
         this._cursorMode.update { mode }
+        //重新抓取指针说明聊天栏已经关闭
+        if (mode == CURSOR_DISABLED) _chatOpen.value = false
+    }
+
+    private val _chatOpen = MutableStateFlow(false)
+    /** 状态：聊天栏是否由聊天键或指令键打开 */
+    val chatOpen = _chatOpen.asStateFlow()
+
+    /**
+     * 记录游戏内按下的按键，只有抓取指针时按下聊天键或指令键才算打开聊天栏
+     */
+    @JvmStatic
+    fun onKeyDown(keycode: Int) {
+        if (_cursorMode.value != CURSOR_DISABLED) return
+        onKeyDown(
+            keycode,
+            listOfNotNull(
+                mapToKeycode(OPEN_CHAT, OPEN_CHAT_VALUE),
+                mapToKeycode("key_key.command", "key.keyboard.slash")
+            )
+        )
+    }
+
+    internal fun onKeyDown(keycode: Int, chatKeys: List<Int>) {
+        if (_cursorMode.value == CURSOR_DISABLED) _chatOpen.value = keycode in chatKeys
     }
 
     private val _cursorShape = MutableStateFlow(CursorShape.Arrow)

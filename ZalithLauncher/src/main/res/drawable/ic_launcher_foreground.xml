@@ -61,4 +61,11 @@
       </group>
     </group>
   </group>
+  <!-- gold plus, kept inside the adaptive icon safe circle -->
+  <path
+      android:pathData="M1190,1080h120v110h110v120h-110v110h-120v-110h-110v-120h110z"
+      android:fillColor="#FFC107"
+      android:strokeColor="#5A3A00"
+      android:strokeWidth="36"
+      android:strokeLineJoin="round"/>
 </vector>
