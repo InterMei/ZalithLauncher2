@@ -3208,7 +3208,7 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• Choose your font\n• Even home cards\n• Bigger player model</string>
+    <string name="home_changelog_content">• Purple glass theme\n• New home layout\n• Choose your font</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
@@ -3232,5 +3232,11 @@
     <string name="app_font_serif" translatable="false">Serif</string>
     <string name="app_font_monospace" translatable="false">Monospace</string>
     <string name="app_font_cursive" translatable="false">Cursive</string>
+    <!-- Color theme option: purple glass style -->
+    <string name="theme_color_aurora">Purple Glass</string>
+    <!-- Home tab showing screenshots and changelog -->
+    <string name="home_tab_overview">Overview</string>
+    <!-- Home tab showing play time, renderer and RAM -->
+    <string name="home_tab_stats">Stats</string>
     <string name="unofficial_build">Unofficial modified version</string>
 </resources>

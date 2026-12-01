@@ -113,6 +113,9 @@ import com.movtery.zalithlauncher.ui.theme.backgroundColor
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.festivals.FestivalTitleText
 import com.movtery.zalithlauncher.ui.theme.onBackgroundColor
+import com.movtery.zalithlauncher.ui.theme.GlassSkyBrush
+import com.movtery.zalithlauncher.ui.theme.isGlassTheme
+import androidx.compose.foundation.background
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.utils.animation.getAnimateTween
 import com.movtery.zalithlauncher.utils.festival.LocalFestivals
@@ -165,14 +168,16 @@ fun MainScreen(
         backgroundColor().copy(alpha = launcherBackgroundOpacity)
     } else backgroundColor()
 
+    val glass = isGlassTheme()
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = backgroundColor,
+        color = if (glass) Color.Transparent else backgroundColor,
         contentColor = onBackgroundColor()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .then(if (glass) Modifier.background(GlassSkyBrush) else Modifier)
         ) {
             TopBar(
                 modifier = Modifier

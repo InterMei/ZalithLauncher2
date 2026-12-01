@@ -25,7 +25,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.font.FontWeight
+import com.movtery.zalithlauncher.BuildKeys
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,12 +70,62 @@ private fun rememberResumeCount(): Int {
     return count
 }
 
-/** 主页统计区：左右两列刚好填满给定高度 */
+/** 主页内容区的启动按钮行，由主页屏幕提供 */
+val LocalHomePlayRow = staticCompositionLocalOf<@Composable () -> Unit> { {} }
+
+private enum class HomeTab(val titleRes: Int) {
+    OVERVIEW(R.string.home_tab_overview),
+    STATS(R.string.home_tab_stats),
+    LOG(R.string.home_last_log)
+}
+
+/** 主页：版本标题、启动按钮、分页信息面板 */
 @Composable
-fun StatsCards(modifier: Modifier = Modifier) {
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StatsStartColumn(modifier = Modifier.weight(1f).fillMaxHeight())
-        StatsEndColumn(modifier = Modifier.weight(1f).fillMaxHeight())
+fun HomeHero(modifier: Modifier = Modifier) {
+    val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    var tab by rememberSaveable { mutableStateOf(HomeTab.OVERVIEW) }
+
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = version?.getVersionName() ?: BuildKeys.LAUNCHER_NAME,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        version?.takeIf { it.isValid() }?.let {
+            Text(
+                text = it.getVersionSummary(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        LocalHomePlayRow.current()
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            HomeTab.entries.forEach { entry ->
+                FilterChip(
+                    selected = tab == entry,
+                    onClick = { tab = entry },
+                    label = { Text(text = stringResource(entry.titleRes), maxLines = 1) },
+                    shape = MaterialTheme.shapes.medium
+                )
+            }
+        }
+        val panel = Modifier.fillMaxWidth().weight(1f)
+        when (tab) {
+            HomeTab.OVERVIEW -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ScreenshotsCard(modifier = Modifier.weight(1.4f).fillMaxHeight())
+                ChangelogCard(modifier = Modifier.weight(1f).fillMaxHeight())
+            }
+            HomeTab.STATS -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PlayTimeCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                RendererCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                RamCard(modifier = Modifier.weight(1f).fillMaxHeight())
+            }
+            HomeTab.LOG -> LastLogCard(modifier = panel)
+        }
     }
 }
 

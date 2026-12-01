@@ -39,5 +39,7 @@ enum class ColorThemeType {
     VERDANTFIELD,
     URBAN_ASH,
     VERDANT_DAWN,
+    /** 紫色毛玻璃风格 */
+    AURORA,
     CUSTOM
 }

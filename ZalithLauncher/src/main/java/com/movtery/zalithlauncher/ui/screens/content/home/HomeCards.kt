@@ -101,7 +101,7 @@ object HomeCards {
 
     /** 系统卡片（不可变更） */
     fun systemCards(): List<SystemCard> = buildList {
-        add(SystemCard(id = STATS_CARD_ID) { StatsCards(Modifier.fillMaxSize()) })
+        add(SystemCard(id = STATS_CARD_ID) { HomeHero(Modifier.fillMaxSize()) })
         if (BuildConfig.DEBUG) {
             add(debugWarningCard())
         }
