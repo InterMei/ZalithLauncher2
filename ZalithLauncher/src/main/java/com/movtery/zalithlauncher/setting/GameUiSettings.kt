@@ -37,7 +37,12 @@ object GameUiSettings : SettingsRegistry() {
     /**
      * 在游戏菜单悬浮窗上显示内存
      */
-    val showMemory = boolSetting("showMemory", false)
+    val showMemory = boolSetting("showMemory", true)
+
+    /**
+     * 在游戏菜单悬浮窗上显示当前渲染器
+     */
+    val showRenderer = boolSetting("showRenderer", true)
 
     /**
      * 在游戏画面上展示菜单悬浮窗

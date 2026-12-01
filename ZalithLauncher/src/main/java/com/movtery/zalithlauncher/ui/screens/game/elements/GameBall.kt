@@ -66,6 +66,7 @@ fun DraggableGameBall(
     fpsMax: () -> Int,
     fpsMin: () -> Int,
     showMemory: Boolean,
+    rendererName: String?,
     opened: Boolean,
     alpha: Float = 1f,
     onClick: () -> Unit = {}
@@ -87,6 +88,7 @@ fun DraggableGameBall(
             fpsMax = fpsMax,
             fpsMin = fpsMin,
             showMemory = showMemory,
+            rendererName = rendererName,
             opened = opened,
         )
     }
@@ -100,6 +102,7 @@ private fun GameBallContent(
     fpsMax: () -> Int,
     fpsMin: () -> Int,
     showMemory: Boolean,
+    rendererName: String?,
     opened: Boolean,
 ) {
     val fps = gameFps()
@@ -115,7 +118,7 @@ private fun GameBallContent(
         modifier = Modifier.padding(all = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val showIcon = !(showMemory || (showFps && fpsDisplayMode == FpsDisplayMode.CHART))
+        val showIcon = !(showMemory || rendererName != null || (showFps && fpsDisplayMode == FpsDisplayMode.CHART))
 
         AnimatedVisibility(
             visible = showIcon
@@ -141,7 +144,7 @@ private fun GameBallContent(
         }
 
         AnimatedVisibility(
-            visible = showFps || showMemory
+            visible = showFps || showMemory || rendererName != null
         ) {
             Spacer(Modifier.width(4.dp))
         }
@@ -154,9 +157,19 @@ private fun GameBallContent(
                 .width(IntrinsicSize.Max)
         ) {
             CustomAnimatedVisibility(
-                visible = showFps || showMemory
+                visible = showFps || showMemory || rendererName != null
             ) {
                 Spacer(Modifier.height(4.dp))
+            }
+            //渲染器名称
+            CustomAnimatedVisibility(
+                visible = rendererName != null
+            ) {
+                Text(
+                    modifier = Modifier.padding(end = 4.dp),
+                    text = rendererName.orEmpty(),
+                    style = MaterialTheme.typography.labelMedium
+                )
             }
             //帧率显示
             CustomAnimatedVisibility(
@@ -201,7 +214,7 @@ private fun GameBallContent(
                 )
             }
             CustomAnimatedVisibility(
-                visible = showFps || showMemory
+                visible = showFps || showMemory || rendererName != null
             ) {
                 Spacer(Modifier.height(4.dp))
             }

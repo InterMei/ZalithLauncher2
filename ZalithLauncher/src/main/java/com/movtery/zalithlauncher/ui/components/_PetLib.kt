@@ -129,6 +129,7 @@ internal fun calculatePetCameraDistance(width: Int, height: Int, safeAreaPx: Flo
  * @param gazeEnabled 是否跟随 Activity 全局鼠标位置（窗口坐标）；
  * 独立窗口中的预览与事件泵不同坐标系，应传 false
  * @param safeArea 人物四周预留的安全距离
+ * @param zoom 在自动取景基础上的放大倍率
  */
 @Composable
 fun PetModelView(
@@ -147,6 +148,7 @@ fun PetModelView(
     dragYaw: Boolean = true,
     gazeEnabled: Boolean = true,
     safeArea: Dp = 8.dp,
+    zoom: Float = 1f,
 ) {
     val context = LocalContext.current
     val petController = remember {
@@ -181,9 +183,9 @@ fun PetModelView(
     var previewBounds by remember { mutableStateOf<Rect?>(null) }
     var previewSize by remember { mutableStateOf(IntSize.Zero) }
     val safeAreaPx = with(LocalDensity.current) { safeArea.toPx() }
-    LaunchedEffect(petController, previewSize, safeAreaPx) {
+    LaunchedEffect(petController, previewSize, safeAreaPx, zoom) {
         petController.setCameraDistance(
-            calculatePetCameraDistance(previewSize.width, previewSize.height, safeAreaPx)
+            calculatePetCameraDistance(previewSize.width, previewSize.height, safeAreaPx) / zoom
         )
     }
     DisposableEffect(petController, gazeEnabled) {

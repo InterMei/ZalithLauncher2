@@ -3208,9 +3208,11 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• Big rotatable player model\n• Latest screenshots on home\n• Cape thumbnails fixed\n• In-game chat moves above the keyboard\n• Cape gallery for offline accounts</string>
+    <string name="home_changelog_content">• Renderer, RAM and FPS in game\n• Bigger player model\n• Latest screenshots on home\n• In-game chat moves above the keyboard\n• Release build for all architectures</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
     <string name="home_screenshots_none">No screenshots yet for this version</string>
+    <string name="game_menu_option_switch_renderer">Renderer Display</string>
+    <string name="unofficial_build">Unofficial modified version</string>
 </resources>

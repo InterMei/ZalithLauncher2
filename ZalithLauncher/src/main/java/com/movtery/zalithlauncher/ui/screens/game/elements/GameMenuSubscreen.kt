@@ -362,6 +362,18 @@ private fun GameActionContent(
                 enabled = GameUiSettings.showMenuBall.state
             )
         }
+        //渲染器显示
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.game_menu_option_switch_renderer),
+                switch = GameUiSettings.showRenderer.state,
+                onSwitch = { GameUiSettings.showRenderer.save(it) },
+                color = color,
+                contentColor = contentColor,
+                enabled = GameUiSettings.showMenuBall.state
+            )
+        }
         //请求最高刷新率
         item {
             MenuSwitchButton(

@@ -233,8 +233,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = zalithPackageName
-        applicationIdSuffix = ".v2"
+        //独立包名，避免覆盖官方版
+        applicationId = "com.intermei.meilauncher"
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -247,7 +247,10 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("releaseBuild")
+            //shortcut: 没有私有密钥时用仓库里公开的调试密钥签名，对外分发前换成自己的密钥
+            signingConfig = signingConfigs.getByName(
+                if (System.getenv("STORE_PASSWORD").isNullOrEmpty()) "debugBuild" else "releaseBuild"
+            )
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

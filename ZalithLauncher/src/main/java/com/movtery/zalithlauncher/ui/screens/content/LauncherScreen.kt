@@ -547,7 +547,9 @@ private fun PetModelContent(
         lightAzimuth = lightAzimuth,
         animation = PetAnimation.Idle,
         tapReaction = PetTapReaction.Interact,
-        dragYaw = true
+        dragYaw = true,
+        //取景框四周留白较多，主页放大到接近填满高度
+        zoom = 1.25f
     )
 }
 

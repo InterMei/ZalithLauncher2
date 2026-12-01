@@ -70,6 +70,7 @@ import com.movtery.layer_controller.layout.ControlLayout
 import com.movtery.layer_controller.layout.EmptyControlLayout
 import com.movtery.layer_controller.layout.loadLayoutFromFile
 import com.movtery.layer_controller.observable.ObservableControlLayout
+import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.bridge.CURSOR_DISABLED
 import com.movtery.zalithlauncher.bridge.ZLBridgeStates
@@ -853,6 +854,9 @@ fun GameScreen(
                     fpsMax = { viewModel.fpsMax },
                     fpsMin = { viewModel.fpsMin },
                     showMemory = GameUiSettings.showMemory.state,
+                    rendererName = if (GameUiSettings.showRenderer.state && Renderers.isCurrentRendererValid()) {
+                        Renderers.getCurrentRenderer().getRendererName()
+                    } else null,
                     opened = viewModel.gameMenuState == MenuState.SHOW,
                     alpha = GameUiSettings.menuBallOpacity.state / 100f,
                     onClick = {
