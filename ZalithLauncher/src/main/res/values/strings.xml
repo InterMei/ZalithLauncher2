@@ -3208,7 +3208,7 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• 3 new color themes\n• Grid in control editor\n• Neater account cards</string>
+    <string name="home_changelog_content">• Storage info on home\n• 3 new color themes\n• Grid in control editor</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
@@ -3244,4 +3244,6 @@
     <string name="theme_color_rainbow">Rainbow</string>
     <!-- Switch that shows an alignment grid in the control editor -->
     <string name="control_editor_menu_show_grid">Show Grid</string>
+    <!-- Free and total device storage on home, in GB -->
+    <string name="home_storage_free">Storage free: %1$.1f / %2$.0f GB</string>
 </resources>

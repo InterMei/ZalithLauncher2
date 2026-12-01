@@ -7,7 +7,8 @@ package com.movtery.zalithlauncher.ui.screens.content.home
 import com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.material3.LinearProgressIndicator
+import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.LineLevel
 import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.lineLevel
 import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.tidyLogLine
@@ -194,11 +195,10 @@ private fun RendererCard(modifier: Modifier = Modifier) {
     val fps = rememberLiveFps()
 
     StatCard(title = stringResource(R.string.home_renderer), modifier = modifier) {
-        Text(
+        //单行滚动显示，避免长名称把下面的行挤出卡片
+        MarqueeText(
             text = renderer ?: "-",
-            style = MaterialTheme.typography.labelMedium,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            style = MaterialTheme.typography.labelMedium
         )
         Text(
             text = stringResource(R.string.home_live_fps, if (fps > 0) fps.toString() else "-"),
@@ -213,15 +213,34 @@ private fun RendererCard(modifier: Modifier = Modifier) {
     }
 }
 
-/** 设备内存占用 */
+/** 设备内存与存储占用 */
 @Composable
 private fun RamCard(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val resumed = rememberResumeCount()
+    //(可用, 总量)，单位 GB
+    val storage = remember(resumed) {
+        context.filesDir.run { usableSpace / 1e9f to totalSpace / 1e9f }
+    }
+
     StatCard(title = "RAM", modifier = modifier) {
         MemoryPreview(
             modifier = Modifier.fillMaxWidth(),
             textStyle = MaterialTheme.typography.labelSmall,
             usedText = { used, total -> "${used.toInt()}/${total.toInt()}MB" }
         )
+        val (free, total) = storage
+        Text(
+            text = stringResource(R.string.home_storage_free, free, total),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1
+        )
+        if (total > 0f) {
+            LinearProgressIndicator(
+                progress = { 1f - free / total },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
@@ -274,7 +293,6 @@ private fun LastLogCard(modifier: Modifier = Modifier) {
                 Text(
                     text = tidyLogLine(line),
                     style = MaterialTheme.typography.labelSmall,
-                    fontFamily = FontFamily.Monospace,
                     color = when (lineLevel(line)) {
                         LineLevel.ERROR -> MaterialTheme.colorScheme.error
                         LineLevel.WARN -> MaterialTheme.colorScheme.tertiary

@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,8 +51,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
@@ -216,9 +215,8 @@ fun LogBox(
                                     shape = MaterialTheme.shapes.extraSmall
                                 )
                                 .padding(horizontal = 4.dp),
-                            //日志固定用等宽字体，换行后的内容缩进，便于区分每一条
-                            style = TextStyle(
-                                fontFamily = FontFamily.Monospace,
+                            //沿用启动器字体；换行后的内容缩进，便于区分每一条
+                            style = LocalTextStyle.current.copy(
                                 textIndent = TextIndent(restLine = 16.sp)
                             ),
                             fontSize = fontSize,
