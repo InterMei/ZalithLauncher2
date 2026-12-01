@@ -6,6 +6,8 @@ pub enum AnimationId {
     Idle,
     /// 行走
     Walking,
+    /// 呼吸待机
+    Breathing,
 }
 
 /// 单帧动画姿态
@@ -73,6 +75,26 @@ pub(crate) fn evaluate_walking(t: f32) -> AnimFrame {
     walking(t * 8.)
 }
 
+/// 呼吸动画的整周期(秒):各分量 sin(t)、sin(t/2) 的最小公倍数 4π。
+pub(crate) const BREATHING_PERIOD: f32 = 4. * std::f32::consts::PI;
+
+/// 呼吸待机：胸口随呼吸轻微起伏，双臂小幅摆动，头部缓慢环顾。t 为累计动画时间（秒）。
+pub(crate) fn evaluate_breathing(t: f32) -> AnimFrame {
+    let breath = t.sin() * 0.5 + 0.5;
+    AnimFrame {
+        head_rot: Vec3::new(-(t * 0.5).sin() * 0.05, (t * 0.5).sin() * 0.25, 0.),
+        arms: [
+            Vec3::new(0., 0., -(0.03 + breath * 0.05)),
+            Vec3::new(0., 0., 0.03 + breath * 0.05),
+        ],
+        body_pos: Vec3::new(0., breath * 0.2, 0.),
+        head_pos: breath * 0.1,
+        cape_x: std::f32::consts::PI * 0.06 + breath * 0.03,
+        cape_z: None,
+        ..AnimFrame::default()
+    }
+}
+
 /// 行走动画，移植 skinview3d 的 WalkingAnimation
 /// https://github.com/bs-community/skinview3d/blob/9b8d22d/src/animation.ts#L153
 /// 欧拉为原始 GLTF 基(x/z 相对 skinview3d 渲染基取反)。
@@ -107,6 +129,15 @@ fn walking(t: f32) -> AnimFrame {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn breathing_loops_over_its_period() {
+        let a = evaluate_breathing(1.3);
+        let b = evaluate_breathing(1.3 + BREATHING_PERIOD);
+        assert!((a.body_pos.y - b.body_pos.y).abs() < 1e-3);
+        assert!((a.head_rot.y - b.head_rot.y).abs() < 1e-3);
+    }
+
     use crate::pose::{flip_quat, rotation};
     use glam::Quat;
 

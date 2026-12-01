@@ -464,7 +464,6 @@ private fun Modifier.versionLayout(
 @Composable
 private fun VersionsContent(
     version: Version?,
-    onLaunchGame: (Version?) -> Unit,
     toVersionManageScreen: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -542,19 +541,6 @@ private fun VersionsContent(
                     }
                 }
             }
-
-            // 启动游戏按钮
-            ScalingIconButton(
-                modifier = Modifier.padding(end = 8.dp),
-                onClick = {
-                    onLaunchGame(null)
-                }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_play_arrow_filled),
-                    contentDescription = stringResource(R.string.main_launch_game),
-                )
-            }
         }
     }
 }
@@ -601,7 +587,7 @@ private fun PetModelContent(
         arm = armModel,
         yaw = yaw,
         lightAzimuth = lightAzimuth,
-        animation = PetAnimation.Idle,
+        animation = LauncherSettings.launcherModelIdle.state.animation,
         tapReaction = PetTapReaction.Interact,
         dragYaw = true,
         //取景框四周留白较多，主页放大到接近填满高度
@@ -707,50 +693,77 @@ private fun ActionMenuContent(
                         )
                     }
                 } else {
-                    //图标、版本名与启动按钮放在同一张卡片里
-                    BackgroundCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = bottomShape,
+                    //版本卡片与启动按钮分开，各自一张卡片
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Row(
+                        BackgroundCard(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .height(IntrinsicSize.Min),
-                            verticalAlignment = Alignment.CenterVertically,
+                                .weight(1f)
+                                .fillMaxHeight(),
+                            shape = bottomShape,
                         ) {
-                            version?.let {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxHeight()
-                                        .clickable(onClick = toVersionSettingsScreen)
-                                        .padding(start = 12.dp, end = 4.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    CutoutBox(
-                                        modifier = Modifier.size(30.dp),
-                                        cutoutRadius = 16.dp,
-                                        overlayAlignment = Alignment.BottomEnd,
-                                        overlay = {
-                                            Icon(
-                                                modifier = Modifier.size(16.dp),
-                                                painter = painterResource(R.drawable.ic_settings_filled),
-                                                contentDescription = stringResource(R.string.versions_manage_settings)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                version?.let {
+                                    Box(
+                                        modifier = Modifier
+                                            .clickable(onClick = toVersionSettingsScreen)
+                                            .padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        CutoutBox(
+                                            modifier = Modifier.size(30.dp),
+                                            cutoutRadius = 16.dp,
+                                            overlayAlignment = Alignment.BottomEnd,
+                                            overlay = {
+                                                Icon(
+                                                    modifier = Modifier.size(16.dp),
+                                                    painter = painterResource(R.drawable.ic_settings_filled),
+                                                    contentDescription = stringResource(R.string.versions_manage_settings)
+                                                )
+                                            }
+                                        ) {
+                                            VersionIconImage(
+                                                modifier = Modifier.fillMaxSize(),
+                                                version = version,
                                             )
                                         }
+                                    }
+                                }
+                                VersionsContent(
+                                    modifier = Modifier.weight(1f),
+                                    version = version,
+                                    toVersionManageScreen = toVersionManageScreen,
+                                )
+                            }
+                        }
+                        if (version != null) {
+                            BackgroundCard(
+                                modifier = Modifier.fillMaxHeight(),
+                                shape = bottomShape,
+                            ) {
+                                Box(
+                                    modifier = Modifier.padding(horizontal = 12.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    ScalingIconButton(
+                                        onClick = { onLaunchGame(null) },
+                                        size = 36.dp
                                     ) {
-                                        VersionIconImage(
-                                            modifier = Modifier.fillMaxSize(),
-                                            version = version,
+                                        Icon(
+                                            modifier = Modifier.size(20.dp),
+                                            painter = painterResource(R.drawable.ic_play_arrow_filled),
+                                            contentDescription = stringResource(R.string.main_launch_game),
                                         )
                                     }
                                 }
                             }
-                            VersionsContent(
-                                modifier = Modifier.weight(1f),
-                                version = version,
-                                onLaunchGame = onLaunchGame,
-                                toVersionManageScreen = toVersionManageScreen,
-                            )
                         }
                     }
                 }

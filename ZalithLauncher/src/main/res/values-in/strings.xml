@@ -1508,4 +1508,11 @@
     <string name="theme_color_rainbow">Pelangi</string>
     <string name="control_editor_menu_show_grid">Tampilkan Grid</string>
     <string name="home_storage_free">Sisa penyimpanan: %1$.1f / %2$.0f GB</string>
+    <string name="theme_color_navy">Navy</string>
+    <string name="theme_color_orange">Oranye</string>
+    <string name="theme_color_purple">Ungu</string>
+    <string name="theme_color_lime">Lime</string>
+    <string name="settings_launcher_model_idle_title">Animasi Diam</string>
+    <string name="model_idle_classic">Klasik</string>
+    <string name="model_idle_breathing">Bernapas</string>
 </resources>

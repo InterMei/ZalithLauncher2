@@ -41,6 +41,10 @@ enum class ColorThemeType {
     VERDANT_DAWN,
     SAKURA,
     EMERALD,
+    NAVY,
+    ORANGE,
+    PURPLE,
+    LIME,
     RAINBOW,
     CUSTOM
 }

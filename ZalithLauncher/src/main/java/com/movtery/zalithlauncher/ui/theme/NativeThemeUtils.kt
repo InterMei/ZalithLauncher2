@@ -213,7 +213,11 @@ private fun getPredefinedSeedColor(theme: ColorThemeType, darkTheme: Boolean): I
         ColorThemeType.URBAN_ASH -> if (darkTheme) 0xFFC7C6C6.toInt() else 0xFF5E5E5F.toInt()
         ColorThemeType.VERDANT_DAWN -> if (darkTheme) 0xFF8ED88E.toInt() else 0xFF004814.toInt()
         ColorThemeType.SAKURA -> if (darkTheme) 0xFFFFB1C8.toInt() else 0xFFB8195F.toInt()
-        ColorThemeType.EMERALD -> if (darkTheme) 0xFF5DDEA0.toInt() else 0xFF006C45.toInt()
+        ColorThemeType.EMERALD -> 0xFF10B981.toInt()
+        ColorThemeType.NAVY -> if (darkTheme) 0xFF93A8D8.toInt() else 0xFF0F172A.toInt()
+        ColorThemeType.ORANGE -> 0xFFF97316.toInt()
+        ColorThemeType.PURPLE -> 0xFF7C3AED.toInt()
+        ColorThemeType.LIME -> if (darkTheme) 0xFFC7F000.toInt() else 0xFF5A6B00.toInt()
         ColorThemeType.RAINBOW -> if (darkTheme) 0xFFD3BBFF.toInt() else 0xFF6D3FC0.toInt()
         else -> 0xFFA63A17.toInt()
     }

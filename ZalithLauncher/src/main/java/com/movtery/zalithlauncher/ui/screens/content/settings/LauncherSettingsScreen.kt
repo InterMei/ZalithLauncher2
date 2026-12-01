@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.ui.screens.content.settings
 
 import com.movtery.zalithlauncher.setting.enums.AnimationEasing
 import com.movtery.zalithlauncher.setting.enums.AppFont
+import com.movtery.zalithlauncher.setting.enums.ModelIdleStyle
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -164,17 +165,16 @@ fun LauncherSettingsScreen(
                         updateOperation = { customColorOperation = it }
                     )
 
-                    EnumSettingsCard(
+                    ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
                         unit = LauncherSettings.launcherColorTheme,
+                        items = ColorThemeType.entries.filter {
+                            it != ColorThemeType.DYNAMIC || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        },
                         title = stringResource(R.string.settings_launcher_color_theme_title),
                         summary = stringResource(R.string.settings_launcher_color_theme_summary),
-                        entries = ColorThemeType.entries,
-                        getRadioEnable = { enum ->
-                            enum != ColorThemeType.DYNAMIC || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                        },
-                        getRadioText = { enum ->
+                        getItemText = { enum ->
                             when (enum) {
                                 ColorThemeType.DYNAMIC -> stringResource(R.string.theme_color_dynamic)
                                 ColorThemeType.EMBERMIRE -> stringResource(R.string.theme_color_embermire)
@@ -187,11 +187,14 @@ fun LauncherSettingsScreen(
                                 ColorThemeType.SAKURA -> stringResource(R.string.theme_color_sakura)
                                 ColorThemeType.EMERALD -> stringResource(R.string.theme_color_emerald)
                                 ColorThemeType.RAINBOW -> stringResource(R.string.theme_color_rainbow)
+                                ColorThemeType.NAVY -> stringResource(R.string.theme_color_navy)
+                                ColorThemeType.ORANGE -> stringResource(R.string.theme_color_orange)
+                                ColorThemeType.PURPLE -> stringResource(R.string.theme_color_purple)
+                                ColorThemeType.LIME -> stringResource(R.string.theme_color_lime)
                                 ColorThemeType.CUSTOM -> stringResource(R.string.generic_custom)
                             }
                         },
-                        maxItemsInEachRow = 5,
-                        onRadioClick = { enum ->
+                        onValueChange = { enum ->
                             if (enum == ColorThemeType.CUSTOM) customColorOperation = CustomColorOperation.Dialog
                         }
                     )
@@ -226,6 +229,15 @@ fun LauncherSettingsScreen(
                         unit = LauncherSettings.launcherFont,
                         items = AppFont.entries,
                         title = stringResource(R.string.settings_launcher_font_title),
+                        getItemText = { stringResource(it.nameRes) }
+                    )
+
+                    ListSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherModelIdle,
+                        items = ModelIdleStyle.entries,
+                        title = stringResource(R.string.settings_launcher_model_idle_title),
                         getItemText = { stringResource(it.nameRes) }
                     )
 

@@ -3246,4 +3246,18 @@
     <string name="control_editor_menu_show_grid">Show Grid</string>
     <!-- Free and total device storage on home, in GB -->
     <string name="home_storage_free">Storage free: %1$.1f / %2$.0f GB</string>
+    <!-- Navy color theme -->
+    <string name="theme_color_navy">Navy</string>
+    <!-- Orange color theme -->
+    <string name="theme_color_orange">Orange</string>
+    <!-- Purple color theme -->
+    <string name="theme_color_purple">Purple</string>
+    <!-- Lime color theme -->
+    <string name="theme_color_lime">Lime</string>
+    <!-- Title of the player model idle animation setting -->
+    <string name="settings_launcher_model_idle_title">Idle Animation</string>
+    <!-- Original idle animation -->
+    <string name="model_idle_classic">Classic</string>
+    <!-- Idle animation with a slow breathing motion -->
+    <string name="model_idle_breathing">Breathing</string>
 </resources>

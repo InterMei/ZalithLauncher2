@@ -24,4 +24,6 @@ enum class PetAnimation(internal val id: Int) {
     Idle(0),
     /** 行走动画 */
     Walking(1),
+    /** 呼吸待机动画 */
+    Breathing(2),
 }

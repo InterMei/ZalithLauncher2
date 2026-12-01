@@ -8,7 +8,9 @@ use std::sync::Arc;
 
 use glam::{EulerRot, Mat4, Quat, Vec2, Vec3};
 
-use crate::animation::{evaluate_walking, AnimFrame, AnimationId, WALKING_PERIOD};
+use crate::animation::{
+    evaluate_breathing, evaluate_walking, AnimFrame, AnimationId, BREATHING_PERIOD, WALKING_PERIOD,
+};
 use crate::clip::{self, IdleClips};
 use crate::model::ModelData;
 
@@ -138,6 +140,8 @@ enum Source {
     Idle,
     /// 行走
     Walking,
+    /// 呼吸待机
+    Breathing,
     /// 随机待机子动画
     Sub(usize),
     /// 点击反应
@@ -254,7 +258,7 @@ impl Track {
     }
 
     fn is_base(&self) -> bool {
-        matches!(self.source, Source::Idle | Source::Walking)
+        matches!(self.source, Source::Idle | Source::Walking | Source::Breathing)
     }
 
     fn is_oneshot(&self) -> bool {
@@ -422,6 +426,7 @@ impl Skeleton {
         let source = match id {
             AnimationId::Idle => Source::Idle,
             AnimationId::Walking => Source::Walking,
+            AnimationId::Breathing => Source::Breathing,
         };
         self.tracks.push(Track::looping(source));
         self.animation = Some((id, speed.max(0.01), head_follow));
@@ -504,6 +509,7 @@ impl Skeleton {
                         let source = match id {
                             AnimationId::Idle => Source::Idle,
                             AnimationId::Walking => Source::Walking,
+                            AnimationId::Breathing => Source::Breathing,
                         };
                         self.tracks.push(Track::base_fade_in(source));
                     }
@@ -544,6 +550,11 @@ impl Skeleton {
                     base.time = (base.time + (dt * speed).min(0.05)) % WALKING_PERIOD;
                 }
             }
+            Some((AnimationId::Breathing, speed, _)) => {
+                if let Some(base) = self.tracks.iter_mut().find(|t| t.source == Source::Breathing) {
+                    base.time = (base.time + (dt * speed).min(0.05)) % BREATHING_PERIOD;
+                }
+            }
             None => {}
         }
 
@@ -577,6 +588,7 @@ impl Skeleton {
                 clip::sample(&self.model, idle, self.idle_clips.base_time)
             }
             Source::Walking => self.snapshot_from_frame(evaluate_walking(track.time), cape_z),
+            Source::Breathing => self.snapshot_from_frame(evaluate_breathing(track.time), cape_z),
             Source::Sub(index) => {
                 let Some(&clip_index) = self.sub_indices.get(index) else {
                     return self.rest_snapshot();

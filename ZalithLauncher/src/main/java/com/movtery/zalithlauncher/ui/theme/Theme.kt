@@ -658,7 +658,11 @@ fun ZalithLauncherTheme(
                 ColorThemeType.URBAN_ASH -> urbanAshDark
                 ColorThemeType.VERDANT_DAWN -> verdantDawnDark
                 ColorThemeType.SAKURA -> customDark(Color(0xFFFF4D8D), PaletteStyle.Vibrant)
-                ColorThemeType.EMERALD -> customDark(Color(0xFF00B873), PaletteStyle.Vibrant)
+                ColorThemeType.EMERALD -> customDark(Color(0xFF10B981), PaletteStyle.Vibrant)
+                ColorThemeType.NAVY -> customDark(Color(0xFF0F172A), PaletteStyle.TonalSpot)
+                ColorThemeType.ORANGE -> customDark(Color(0xFFF97316), PaletteStyle.Vibrant)
+                ColorThemeType.PURPLE -> customDark(Color(0xFF7C3AED), PaletteStyle.Vibrant)
+                ColorThemeType.LIME -> customDark(Color(0xFFC7F000), PaletteStyle.Vibrant)
                 ColorThemeType.RAINBOW -> customDark(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customDark(
                     color = customColor,
@@ -676,7 +680,11 @@ fun ZalithLauncherTheme(
                 ColorThemeType.URBAN_ASH -> urbanAshLight
                 ColorThemeType.VERDANT_DAWN -> verdantDawnLight
                 ColorThemeType.SAKURA -> customLight(Color(0xFFFF4D8D), PaletteStyle.Vibrant)
-                ColorThemeType.EMERALD -> customLight(Color(0xFF00B873), PaletteStyle.Vibrant)
+                ColorThemeType.EMERALD -> customLight(Color(0xFF10B981), PaletteStyle.Vibrant)
+                ColorThemeType.NAVY -> customLight(Color(0xFF0F172A), PaletteStyle.TonalSpot)
+                ColorThemeType.ORANGE -> customLight(Color(0xFFF97316), PaletteStyle.Vibrant)
+                ColorThemeType.PURPLE -> customLight(Color(0xFF7C3AED), PaletteStyle.Vibrant)
+                ColorThemeType.LIME -> customLight(Color(0xFFC7F000), PaletteStyle.Vibrant)
                 ColorThemeType.RAINBOW -> customLight(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customLight(
                     color = customColor,
