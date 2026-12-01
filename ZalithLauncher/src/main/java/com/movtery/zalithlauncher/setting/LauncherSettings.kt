@@ -22,7 +22,6 @@ import com.movtery.zalithlauncher.setting.enums.AnimationEasing
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.PaletteStyle
-import com.movtery.zalithlauncher.setting.enums.ActionMenuSide
 import com.movtery.zalithlauncher.setting.enums.AppFont
 import com.movtery.zalithlauncher.setting.enums.AppLanguage
 import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
@@ -89,11 +88,6 @@ object LauncherSettings : SettingsRegistry() {
      * 启动器界面字体
      */
     val launcherFont = enumSetting("launcherFont", AppFont.DEFAULT)
-
-    /**
-     * 主界面操作菜单的停泊侧
-     */
-    val launcherActionMenuSide = enumSetting("launcherActionMenuSide", ActionMenuSide.START)
 
     /**
      * 启动器任务菜单是否展开

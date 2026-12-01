@@ -594,20 +594,23 @@ private val AuroraSeed = Color(0xFF6B4BFF)
 
 private val auroraDark: ColorScheme by lazy {
     customDark(AuroraSeed, PaletteStyle.TonalSpot).copy(
-        primary = Color(0xFF9A86FF),
-        onPrimary = Color(0xFF140E2E),
-        background = Color(0xFF0E0B1E),
-        onBackground = Color(0xFFECEAF6),
-        surface = Color(0xFF141027),
-        onSurface = Color(0xFFECEAF6),
-        surfaceContainerLowest = Color(0xFF0B0918),
-        surfaceContainerLow = Color(0xFF18132E),
-        surfaceContainer = Color(0xFF151129),
-        surfaceContainerHigh = Color(0xFF221C3D),
-        surfaceContainerHighest = Color(0xFF2C2549),
-        surfaceBright = Color(0xFF2A2347),
-        surfaceVariant = Color(0xFF332C52),
-        onSurfaceVariant = Color(0xFFC3BEDA)
+        primary = Color(0xFF9B7BFF),
+        onPrimary = Color(0xFF160F30),
+        secondaryContainer = Color(0xFF3A2E5C),
+        onSecondaryContainer = Color(0xFFF4F1FF),
+        background = Color(0xFF14121C),
+        onBackground = Color(0xFFF2F0F8),
+        surface = Color(0xFF14121C),
+        onSurface = Color(0xFFF2F0F8),
+        surfaceContainerLowest = Color(0xFF0F0D16),
+        surfaceContainerLow = Color(0xFF181521),
+        surfaceContainer = Color(0xFF14121C),
+        surfaceContainerHigh = Color(0xFF221F2D),
+        surfaceContainerHighest = Color(0xFF2B2836),
+        surfaceBright = Color(0xFF1C1927),
+        surfaceVariant = Color(0xFF2B2836),
+        onSurfaceVariant = Color(0xFFA29DBE),
+        outlineVariant = Color(0xFF322E40)
     )
 }
 

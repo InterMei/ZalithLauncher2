@@ -1483,7 +1483,7 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• Tema kaca ungu\n• Tata letak beranda baru\n• Bisa pilih font</string>
+    <string name="home_changelog_content">• Menu samping dan halaman Main baru\n• Tema ungu gelap\n• Bisa pilih font</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
     <string name="home_screenshots">Screenshot Terbaru</string>
@@ -1502,7 +1502,10 @@
     <string name="unofficial_build">Versi modifikasi tidak resmi</string>
     <string name="settings_launcher_font_title">Font</string>
     <string name="app_font_default">Bawaan</string>
-    <string name="theme_color_aurora">Kaca Ungu</string>
+    <string name="theme_color_aurora">Ungu Gelap</string>
     <string name="home_tab_overview">Ringkasan</string>
     <string name="home_tab_stats">Statistik</string>
+    <string name="nav_play">Main</string>
+    <string name="nav_installed">Terpasang</string>
+    <string name="nav_skins">Skin</string>
 </resources>

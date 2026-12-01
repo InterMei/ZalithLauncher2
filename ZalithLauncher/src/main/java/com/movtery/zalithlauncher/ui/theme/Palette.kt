@@ -18,33 +18,25 @@
 
 package com.movtery.zalithlauncher.ui.theme
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
-import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 
 /** 应用整体背景的颜色 */
 @Composable
 fun backgroundColor(): Color = MaterialTheme.colorScheme.surfaceContainer
-/** 紫色毛玻璃主题是否生效（深色且没有自定义背景） */
+/** 深紫色主题下的卡片细边框 */
 @Composable
-fun isGlassTheme(): Boolean =
-    LauncherSettings.launcherColorTheme.state == ColorThemeType.AURORA &&
-            isLauncherInDarkTheme() &&
-            LocalBackgroundViewModel.current?.isValid != true
-
-/** 毛玻璃主题的夜空背景 */
-val GlassSkyBrush = Brush.verticalGradient(
-    0f to Color(0xFF0A0919),
-    0.55f to Color(0xFF221743),
-    1f to Color(0xFF4A2658)
-)
+fun cardBorder(): BorderStroke? =
+    if (LauncherSettings.launcherColorTheme.state == ColorThemeType.AURORA && isLauncherInDarkTheme()) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    } else null
 
 @Composable
 fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -59,14 +51,10 @@ fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
 @Composable
 fun cardColor(
     influencedByBackground: Boolean = true
-): Color = if (influencedByBackground && isGlassTheme()) {
-    MaterialTheme.colorScheme.surfaceBright.copy(alpha = 0.7f)
-} else {
-    influencedByBackgroundColor(
-        color = MaterialTheme.colorScheme.surfaceBright,
-        enabled = influencedByBackground
-    )
-}
+): Color = influencedByBackgroundColor(
+    color = MaterialTheme.colorScheme.surfaceBright,
+    enabled = influencedByBackground
+)
 @Composable
 fun onCardColor(): Color = MaterialTheme.colorScheme.onSurface
 /**

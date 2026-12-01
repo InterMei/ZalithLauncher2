@@ -113,8 +113,7 @@ import com.movtery.zalithlauncher.ui.theme.backgroundColor
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.festivals.FestivalTitleText
 import com.movtery.zalithlauncher.ui.theme.onBackgroundColor
-import com.movtery.zalithlauncher.ui.theme.GlassSkyBrush
-import com.movtery.zalithlauncher.ui.theme.isGlassTheme
+import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
 import androidx.compose.foundation.background
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.utils.animation.getAnimateTween
@@ -168,21 +167,19 @@ fun MainScreen(
         backgroundColor().copy(alpha = launcherBackgroundOpacity)
     } else backgroundColor()
 
-    val glass = isGlassTheme()
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = if (glass) Color.Transparent else backgroundColor,
+        color = backgroundColor,
         contentColor = onBackgroundColor()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (glass) Modifier.background(GlassSkyBrush) else Modifier)
         ) {
             TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(40.dp),
+                    .height(48.dp),
                 mainScreenKey = mainScreenKey,
                 inLauncherScreen = inLauncherScreen,
                 taskRunning = taskRunning,
@@ -200,6 +197,11 @@ fun MainScreen(
                 },
                 toDownloadScreen = {
                     screenBackStackModel.navigateToDownload()
+                },
+                toAccountScreen = {
+                    screenBackStackModel.mainScreen.navigateTo(
+                        screenKey = NormalNavKey.AccountManager(FirstLoginMenu.NONE)
+                    )
                 },
                 toMultiplayerScreen = {
                     screenBackStackModel.mainScreen.removeAndNavigateTo(
@@ -219,9 +221,19 @@ fun MainScreen(
                 },
             )
 
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .weight(1f)
+            ) {
+            NavSidebar(
+                screenBackStackModel = screenBackStackModel,
+                toMainScreen = toMainScreen,
+                modifier = Modifier.fillMaxHeight()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
                     .weight(1f)
             ) {
                 NavStateHost(rootKey = screenBackStackModel.mainScreen) {
@@ -247,6 +259,7 @@ fun MainScreen(
                     changeTasksExpandedState()
                 }
             }
+            }
         }
     }
 }
@@ -263,6 +276,7 @@ private fun <E: TitledNavKey> TopBar(
     toMainScreen: () -> Unit,
     toSettingsScreen: () -> Unit,
     toDownloadScreen: () -> Unit,
+    toAccountScreen: () -> Unit,
     toMultiplayerScreen: () -> Unit,
     openFileManager: () -> Unit,
     changeExpandedState: () -> Unit,
@@ -448,6 +462,8 @@ private fun <E: TitledNavKey> TopBar(
                         if (!inDownloadScreen) toDownloadScreen()
                     },
                 )
+
+                AccountChip(onClick = toAccountScreen)
 
                 TopBarRailItem(
                     selected = inSettingsScreen,

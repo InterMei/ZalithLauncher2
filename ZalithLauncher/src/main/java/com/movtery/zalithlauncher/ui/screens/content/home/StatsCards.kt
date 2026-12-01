@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.CircleShape
+import com.movtery.zalithlauncher.game.version.installed.Version
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -79,74 +82,76 @@ private enum class HomeTab(val titleRes: Int) {
     LOG(R.string.home_last_log)
 }
 
-/** 主页：版本标题、启动按钮、分页信息面板 */
+/** 主页：版本信息大卡片，下方是启动按钮行 */
 @Composable
 fun HomeHero(modifier: Modifier = Modifier) {
+    val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    val renderer = rememberRendererName(version, resumed)
     var tab by rememberSaveable { mutableStateOf(HomeTab.OVERVIEW) }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = version?.getVersionName() ?: BuildKeys.LAUNCHER_NAME,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        version?.takeIf { it.isValid() }?.let {
-            Text(
-                text = it.getVersionSummary(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            shape = MaterialTheme.shapes.extraLarge
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = version?.getVersionName() ?: BuildKeys.LAUNCHER_NAME,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = listOfNotNull(
+                        version?.takeIf { it.isValid() }?.getVersionSummary(),
+                        renderer
+                    ).joinToString(" • "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    HomeTab.entries.forEach { entry ->
+                        FilterChip(
+                            selected = tab == entry,
+                            onClick = { tab = entry },
+                            label = { Text(text = stringResource(entry.titleRes), maxLines = 1) },
+                            shape = CircleShape
+                        )
+                    }
+                }
+                val panel = Modifier.fillMaxWidth().weight(1f)
+                when (tab) {
+                    HomeTab.OVERVIEW -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ScreenshotsCard(modifier = Modifier.weight(1.4f).fillMaxHeight())
+                        ChangelogCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                    }
+                    HomeTab.STATS -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PlayTimeCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                        RendererCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                        RamCard(modifier = Modifier.weight(1f).fillMaxHeight())
+                    }
+                    HomeTab.LOG -> LastLogCard(modifier = panel)
+                }
+            }
         }
         LocalHomePlayRow.current()
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            HomeTab.entries.forEach { entry ->
-                FilterChip(
-                    selected = tab == entry,
-                    onClick = { tab = entry },
-                    label = { Text(text = stringResource(entry.titleRes), maxLines = 1) },
-                    shape = MaterialTheme.shapes.medium
-                )
-            }
-        }
-        val panel = Modifier.fillMaxWidth().weight(1f)
-        when (tab) {
-            HomeTab.OVERVIEW -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ScreenshotsCard(modifier = Modifier.weight(1.4f).fillMaxHeight())
-                ChangelogCard(modifier = Modifier.weight(1f).fillMaxHeight())
-            }
-            HomeTab.STATS -> Row(modifier = panel, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PlayTimeCard(modifier = Modifier.weight(1f).fillMaxHeight())
-                RendererCard(modifier = Modifier.weight(1f).fillMaxHeight())
-                RamCard(modifier = Modifier.weight(1f).fillMaxHeight())
-            }
-            HomeTab.LOG -> LastLogCard(modifier = panel)
-        }
     }
 }
 
-/** 游戏时长、渲染器/帧率、内存；两列卡片数量与高度一致 */
+/** 与启动时一致：找不到所选渲染器时回落到第一个 */
 @Composable
-fun StatsStartColumn(modifier: Modifier = Modifier) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PlayTimeCard(modifier = Modifier.weight(1f).fillMaxWidth())
-        RendererCard(modifier = Modifier.weight(1f).fillMaxWidth())
-        RamCard(modifier = Modifier.weight(1f).fillMaxWidth())
-    }
-}
-
-/** 更新日志、游戏日志、截图 */
-@Composable
-fun StatsEndColumn(modifier: Modifier = Modifier) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ChangelogCard(modifier = Modifier.weight(1f).fillMaxWidth())
-        LastLogCard(modifier = Modifier.weight(1f).fillMaxWidth())
-        ScreenshotsCard(modifier = Modifier.weight(1f).fillMaxWidth())
-    }
+private fun rememberRendererName(version: Version?, resumed: Int): String? = remember(version, resumed) {
+    Renderers.init()
+    val id = version?.getRenderer()
+    val renderers = Renderers.getRenderers()
+    (renderers.find { it.getUniqueIdentifier() == id } ?: renderers.firstOrNull())?.getRendererName()
 }
 
 /** 紧凑卡片：标题 + 内容，超出部分裁掉 */
@@ -217,13 +222,7 @@ private fun RendererCard(modifier: Modifier = Modifier) {
     val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
 
-    val renderer = remember(version, resumed) {
-        Renderers.init()
-        val id = version?.getRenderer()
-        val renderers = Renderers.getRenderers()
-        //与启动时一致：找不到所选渲染器时回落到第一个
-        (renderers.find { it.getUniqueIdentifier() == id } ?: renderers.firstOrNull())?.getRendererName()
-    }
+    val renderer = rememberRendererName(version, resumed)
     val allocated = remember(version, resumed) { version?.getRamAllocation(context) }
     val fps = remember(resumed) { launcherMMKV().getInt(LAST_GAME_FPS_KEY, 0) }
 
