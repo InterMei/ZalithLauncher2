@@ -590,30 +590,6 @@ private fun customLight(
     )
 }
 
-private val AuroraSeed = Color(0xFF6B4BFF)
-
-private val auroraDark: ColorScheme by lazy {
-    customDark(AuroraSeed, PaletteStyle.TonalSpot).copy(
-        primary = Color(0xFF9B7BFF),
-        onPrimary = Color(0xFF160F30),
-        secondaryContainer = Color(0xFF3A2E5C),
-        onSecondaryContainer = Color(0xFFF4F1FF),
-        background = Color(0xFF14121C),
-        onBackground = Color(0xFFF2F0F8),
-        surface = Color(0xFF14121C),
-        onSurface = Color(0xFFF2F0F8),
-        surfaceContainerLowest = Color(0xFF0F0D16),
-        surfaceContainerLow = Color(0xFF181521),
-        surfaceContainer = Color(0xFF14121C),
-        surfaceContainerHigh = Color(0xFF221F2D),
-        surfaceContainerHighest = Color(0xFF2B2836),
-        surfaceBright = Color(0xFF1C1927),
-        surfaceVariant = Color(0xFF2B2836),
-        onSurfaceVariant = Color(0xFFA29DBE),
-        outlineVariant = Color(0xFF322E40)
-    )
-}
-
 private fun customDark(
     color: Color,
     style: PaletteStyle,
@@ -655,7 +631,6 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldDark
                 ColorThemeType.URBAN_ASH -> urbanAshDark
                 ColorThemeType.VERDANT_DAWN -> verdantDawnDark
-                ColorThemeType.AURORA -> auroraDark
                 ColorThemeType.CUSTOM -> customDark(
                     color = customColor,
                     style = customPaletteStyle
@@ -671,7 +646,6 @@ fun ZalithLauncherTheme(
                 ColorThemeType.VERDANTFIELD -> verdantFieldLight
                 ColorThemeType.URBAN_ASH -> urbanAshLight
                 ColorThemeType.VERDANT_DAWN -> verdantDawnLight
-                ColorThemeType.AURORA -> customLight(color = AuroraSeed, style = PaletteStyle.TonalSpot)
                 ColorThemeType.CUSTOM -> customLight(
                     color = customColor,
                     style = customPaletteStyle

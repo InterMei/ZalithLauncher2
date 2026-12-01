@@ -310,8 +310,7 @@ private fun ActionsLayout(
             skin = skinBytes,
             cape = capeBytes,
             arm = armModel,
-            yaw = Math.toRadians(35.0).toFloat(),
-            dragYaw = true
+            yaw = Math.toRadians(35.0).toFloat()
         )
 
         //添加账号

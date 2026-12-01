@@ -18,26 +18,17 @@
 
 package com.movtery.zalithlauncher.ui.theme
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
 
 /** 应用整体背景的颜色 */
 @Composable
 fun backgroundColor(): Color = MaterialTheme.colorScheme.surfaceContainer
-/** 深紫色主题下的卡片细边框 */
-@Composable
-fun cardBorder(): BorderStroke? =
-    if (LauncherSettings.launcherColorTheme.state == ColorThemeType.AURORA && isLauncherInDarkTheme()) {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    } else null
-
 @Composable
 fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
 
