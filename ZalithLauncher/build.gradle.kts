@@ -234,7 +234,7 @@ android {
 
     defaultConfig {
         //独立包名，避免覆盖官方版
-        applicationId = "com.intermei.meilauncher"
+        applicationId = "com.intermei.zalithlauncher2plus"
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
