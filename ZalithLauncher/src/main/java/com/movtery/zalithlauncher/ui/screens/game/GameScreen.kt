@@ -18,8 +18,6 @@
 
 package com.movtery.zalithlauncher.ui.screens.game
 
-import com.movtery.zalithlauncher.ui.screens.content.home.LAST_GAME_FPS_KEY
-import com.movtery.zalithlauncher.setting.launcherMMKV
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -248,10 +246,6 @@ private class GameViewModel(
             }
         }
         fpsHistory = fpsHistory + fps
-        //主页显示最近一次游戏的平均帧率
-        fpsHistory.filter { it > 0 }.takeIf { it.isNotEmpty() }?.let {
-            launcherMMKV().putInt(LAST_GAME_FPS_KEY, it.average().toInt())
-        }
 
         //超出最大节点数时清理最老的节点
         if (fpsHistory.size > FPS_HISTORY_SIZE) {
@@ -760,7 +754,8 @@ fun GameScreen(
             versionName = version.getVersionName(),
             versionInfo = version.getVersionInfo()?.getInfoString(),
             renderer = version.rendererInfo,
-            visible = showGameInfo,
+            //日志界面打开时隐藏信息框，避免文字重叠
+            visible = showGameInfo && !logState.value,
             onClose = onInfoBoxClose
         )
 

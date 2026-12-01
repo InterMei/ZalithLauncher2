@@ -5,7 +5,13 @@
 package com.movtery.zalithlauncher.ui.screens.content.home
 
 import com.movtery.zalithlauncher.ui.screens.content.elements.MemoryPreview
-import com.movtery.zalithlauncher.setting.launcherMMKV
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.LineLevel
+import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.lineLevel
+import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.tidyLogLine
+import kotlin.math.roundToInt
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.setValue
@@ -50,8 +56,24 @@ import java.io.RandomAccessFile
 
 private fun hours(ms: Long) = "%.1f".format(ms / 3_600_000.0)
 
-/** 最近一次游戏的帧率，由游戏进程写入 */
-const val LAST_GAME_FPS_KEY = "last_game_fps"
+/** 启动器界面当前帧率，每秒更新一次；页面停止时帧时钟暂停 */
+@Composable
+private fun rememberLiveFps(): Int {
+    val fps by produceState(0) {
+        var start = withFrameNanos { it }
+        var frames = 0
+        while (true) {
+            val now = withFrameNanos { it }
+            frames++
+            if (now - start >= 1_000_000_000L) {
+                value = (frames * 1e9 / (now - start)).roundToInt()
+                start = now
+                frames = 0
+            }
+        }
+    }
+    return fps
+}
 
 /** 回到主页时让卡片重新读取数据 */
 @Composable
@@ -169,11 +191,17 @@ private fun RendererCard(modifier: Modifier = Modifier) {
         (renderers.find { it.getUniqueIdentifier() == id } ?: renderers.firstOrNull())?.getRendererName()
     }
     val allocated = remember(version, resumed) { version?.getRamAllocation(context) }
-    val fps = remember(resumed) { launcherMMKV().getInt(LAST_GAME_FPS_KEY, 0) }
+    val fps = rememberLiveFps()
 
-    StatCard(title = renderer ?: "-", modifier = modifier) {
+    StatCard(title = stringResource(R.string.home_renderer), modifier = modifier) {
         Text(
-            text = stringResource(R.string.home_last_fps, if (fps > 0) fps.toString() else "-"),
+            text = renderer ?: "-",
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = stringResource(R.string.home_live_fps, if (fps > 0) fps.toString() else "-"),
             style = MaterialTheme.typography.labelMedium
         )
         allocated?.let {
@@ -209,22 +237,22 @@ private fun ChangelogCard(modifier: Modifier = Modifier) {
 }
 
 /** 只读取日志末尾，避免把整个大日志载入内存 */
-private fun readTail(file: File, bytes: Int = 1024): String = runCatching {
+private fun readTail(file: File, bytes: Int = 1024): List<String> = runCatching {
     RandomAccessFile(file, "r").use { input ->
         val start = (input.length() - bytes).coerceAtLeast(0)
         val buffer = ByteArray((input.length() - start).toInt())
         input.seek(start)
         input.readFully(buffer)
-        String(buffer).trim().lines().takeLast(5).joinToString("\n")
+        String(buffer).trim().lines().takeLast(4)
     }
-}.getOrDefault("")
+}.getOrDefault(emptyList())
 
 @Composable
 private fun LastLogCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
-    val log by produceState<Pair<File, String>?>(null, version, resumed) {
+    val log by produceState<Pair<File, List<String>>?>(null, version, resumed) {
         value = withContext(Dispatchers.IO) {
             version?.getLatestLog()?.takeIf { it.exists() }?.let { it to readTail(it) }
         }
@@ -235,11 +263,28 @@ private fun LastLogCard(modifier: Modifier = Modifier) {
         modifier = modifier,
         onClick = log?.let { { shareFile(context, it.first) } }
     ) {
-        Text(
-            text = log?.second ?: stringResource(R.string.home_last_log_none),
-            style = MaterialTheme.typography.labelSmall,
-            overflow = TextOverflow.Ellipsis
-        )
+        val lines = log?.second
+        if (lines == null) {
+            Text(
+                text = stringResource(R.string.home_last_log_none),
+                style = MaterialTheme.typography.labelSmall
+            )
+        } else {
+            lines.forEach { line ->
+                Text(
+                    text = tidyLogLine(line),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontFamily = FontFamily.Monospace,
+                    color = when (lineLevel(line)) {
+                        LineLevel.ERROR -> MaterialTheme.colorScheme.error
+                        LineLevel.WARN -> MaterialTheme.colorScheme.tertiary
+                        LineLevel.NORMAL -> Color.Unspecified
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
     }
 }
 

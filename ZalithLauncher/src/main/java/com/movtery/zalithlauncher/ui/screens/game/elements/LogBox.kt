@@ -18,7 +18,9 @@
 
 package com.movtery.zalithlauncher.ui.screens.game.elements
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -48,13 +50,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.bridge.LoggerBridge
 import com.movtery.zalithlauncher.setting.GameSettings
+import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.LineLevel
 import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.LogHighlighter
+import com.movtery.zalithlauncher.ui.screens.game.elements.log_parser.lineLevel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -76,7 +84,7 @@ private const val MAX_LOG_LINES = 2048
 /**
  * 单条游戏日志
  */
-private data class LogLine(val id: Long, val text: AnnotatedString)
+private data class LogLine(val id: Long, val text: AnnotatedString, val level: LineLevel)
 
 @Composable
 fun LogBox(
@@ -130,7 +138,7 @@ fun LogBox(
                         }
                         if (pending.isNotEmpty()) {
                             val lines = pending.map { raw ->
-                                LogLine(lineId.incrementAndGet(), logHighlighter.highlight(raw))
+                                LogLine(lineId.incrementAndGet(), logHighlighter.highlight(raw), lineLevel(raw))
                             }
                             withContext(Dispatchers.Main) {
                                 logList.addAll(lines)
@@ -176,12 +184,14 @@ fun LogBox(
                 modifier = modifier
                     .weight(1f)
                     .fillMaxHeight(),
-                color = Color.Black.copy(alpha = 0.5f),
+                color = Color(0xFF101014).copy(alpha = 0.9f),
                 contentColor = Color.White
             ) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    state = scrollState
+                    state = scrollState,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     items(logList, key = { it.id }) { line ->
                         val textSize = GameSettings.logTextSize.state
@@ -189,13 +199,28 @@ fun LogBox(
                             TextUnit(textSize.toFloat(), TextUnitType.Sp)
                         }
                         val lineHeight = remember(textSize) {
-                            val height = textSize.toFloat() * 1.1f
+                            val height = textSize.toFloat() * 1.3f
                             TextUnit(height, TextUnitType.Sp)
                         }
 
                         Text(
                             text = line.text,
-                            modifier = Modifier.fillParentMaxWidth(),
+                            modifier = Modifier
+                                .fillParentMaxWidth()
+                                .background(
+                                    color = when (line.level) {
+                                        LineLevel.ERROR -> Color(0x33FF5252)
+                                        LineLevel.WARN -> Color(0x26FFC107)
+                                        LineLevel.NORMAL -> Color.Transparent
+                                    },
+                                    shape = MaterialTheme.shapes.extraSmall
+                                )
+                                .padding(horizontal = 4.dp),
+                            //日志固定用等宽字体，换行后的内容缩进，便于区分每一条
+                            style = TextStyle(
+                                fontFamily = FontFamily.Monospace,
+                                textIndent = TextIndent(restLine = 16.sp)
+                            ),
                             fontSize = fontSize,
                             lineHeight = lineHeight
                         )

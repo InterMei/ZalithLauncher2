@@ -3208,12 +3208,15 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• Choose your font\n• Even home cards\n• Bigger player model</string>
+    <string name="home_changelog_content">• Live FPS on home\n• Neater log screen\n• Choose your font</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
     <string name="home_screenshots_none">No screenshots yet for this version</string>
-    <string name="home_last_fps">Last game FPS: %s</string>
+    <!-- Title of the renderer card on home -->
+    <string name="home_renderer">Renderer</string>
+    <!-- Live frame rate of the launcher screen -->
+    <string name="home_live_fps">FPS: %s</string>
     <string name="home_game_ram">Game RAM: %d MB</string>
     <string name="settings_launcher_animate_easing_title">UI Animation Style</string>
     <string name="animation_easing_default">Default</string>

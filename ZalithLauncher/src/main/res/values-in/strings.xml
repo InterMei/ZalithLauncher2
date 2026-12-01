@@ -1483,12 +1483,13 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• Bisa pilih font\n• Kartu beranda seragam\n• Model pemain lebih besar</string>
+    <string name="home_changelog_content">• FPS langsung di beranda\n• Layar log lebih rapi\n• Bisa pilih font</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
     <string name="home_screenshots">Screenshot Terbaru</string>
     <string name="home_screenshots_none">Belum ada screenshot di versi ini</string>
-    <string name="home_last_fps">FPS game terakhir: %s</string>
+    <string name="home_renderer">Renderer</string>
+    <string name="home_live_fps">FPS: %s</string>
     <string name="home_game_ram">RAM game: %d MB</string>
     <string name="settings_launcher_animate_easing_title">Gaya Animasi UI</string>
     <string name="animation_easing_default">Bawaan</string>
