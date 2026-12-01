@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.ui.screens.content
 
 import com.movtery.zalithlauncher.ui.screens.content.home.StatsEndColumn
 import com.movtery.zalithlauncher.ui.screens.content.home.StatsStartColumn
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +38,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -110,6 +112,10 @@ import com.movtery.zalithlauncher.ui.screens.content.home.LocalActionMenuDrag
 import com.movtery.zalithlauncher.ui.screens.content.home.actionMenuDragAnchor
 import com.movtery.zalithlauncher.ui.screens.content.home.actionMenuDragExclusion
 import com.movtery.zalithlauncher.ui.screens.content.home.rememberActionMenuDragState
+import com.movtery.zalithlauncher.ui.screens.content.home.STAT_COLUMN_FRACTION
+import com.movtery.zalithlauncher.ui.screens.content.home.statColumnSlots
+import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardManager
+import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardManager
 import com.movtery.zalithlauncher.ui.screens.content.home.server.LocalServerCardQuickPlay
 import com.movtery.zalithlauncher.ui.screens.content.home.version.LocalHomeCardLauncher
 import com.movtery.zalithlauncher.ui.screens.content.home.version.LocalHomeCardVersionSettings
@@ -196,10 +202,19 @@ fun LauncherScreen(
             }
 
             // 内容区域
-            if (dockedSide == ActionMenuSide.CENTER) {
-                //居中时统计卡片分列两侧；用户网格卡片在此布局下不组合，避免按窄宽度改写其布局
+            val versionCards by VersionCardManager.cards.collectAsStateWithLifecycle()
+            val serverCards by ServerCardManager.cards.collectAsStateWithLifecycle()
+            val hasUserCards = versionCards.isNotEmpty() || serverCards.isNotEmpty()
+
+            if (!hasUserCards || dockedSide == ActionMenuSide.CENTER) {
+                //两列统计卡片始终等宽，拖拽时按预览侧实时让位
+                //居中时用户网格卡片不组合，避免按窄宽度改写其布局
+                val (startSlot, endSlot) = statColumnSlots(effectiveSide)
+                val startX by animateDpAsState(maxWidth * startSlot)
+                val endX by animateDpAsState(maxWidth * endSlot)
+                val columnWidth = maxWidth * STAT_COLUMN_FRACTION
                 val ctx = rememberAnimatedContext(isVisible = isVisible)
-                Row(
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .guideNode(
@@ -207,21 +222,20 @@ fun LauncherScreen(
                             holeShape = RectangleShape
                         )
                         .animated(ctx)
-                        .padding(vertical = ActionMenuOuterPadding)
                 ) {
-                    val sideWeight = ContentWeight / 2f
                     StatsStartColumn(
                         modifier = Modifier
-                            .weight(sideWeight)
+                            .offset(x = startX)
+                            .width(columnWidth)
                             .fillMaxHeight()
-                            .padding(start = ActionMenuOuterPadding)
+                            .padding(horizontal = 6.dp, vertical = ActionMenuOuterPadding)
                     )
-                    Spacer(modifier = Modifier.weight(ActionMenuWeight))
                     StatsEndColumn(
                         modifier = Modifier
-                            .weight(sideWeight)
+                            .offset(x = endX)
+                            .width(columnWidth)
                             .fillMaxHeight()
-                            .padding(end = ActionMenuOuterPadding)
+                            .padding(horizontal = 6.dp, vertical = ActionMenuOuterPadding)
                     )
                 }
             } else Row(modifier = Modifier.fillMaxSize()) {
@@ -329,7 +343,7 @@ private fun AccountAvatarRow(
     val account = account0
 
     Row(
-        modifier = modifier.padding(all = 8.dp),
+        modifier = modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -501,7 +515,7 @@ private fun VersionsContent(
                             swapToVersionManage = toVersionManageScreen,
                             requestOpenVersionList = { showList = versions.isNotEmpty() }
                         )
-                        .padding(horizontal = 8.dp, vertical = 12.dp)
+                        .padding(horizontal = 8.dp, vertical = 6.dp)
                         .onGloballyPositioned { coordinates ->
                             versionManagerRow = coordinates
                         }
@@ -581,7 +595,7 @@ private fun PetModelContent(
         tapReaction = PetTapReaction.Interact,
         dragYaw = true,
         //取景框四周留白较多，主页放大到接近填满高度
-        zoom = 1.25f
+        zoom = 1.4f
     )
 }
 
@@ -622,8 +636,11 @@ private fun ActionMenuContent(
 
         Column(
             modifier = Modifier
+                .widthIn(max = 260.dp)
                 .fillMaxWidth()
                 .constrainAs(versionLayout) {
+                    start.linkTo(parent.start)
+                    end.linkTo(parent.end)
                     bottom.linkTo(anchor = parent.bottom)
                 },
             verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -644,8 +661,8 @@ private fun ActionMenuContent(
             ) {
                 AccountAvatarRow(
                     modifier = Modifier.fillMaxWidth(),
-                    avatarSize = 38.dp,
-                    placeholderSize = 34.dp,
+                    avatarSize = 30.dp,
+                    placeholderSize = 28.dp,
                     textSpacer = 0.dp,
                 )
             }
@@ -694,8 +711,8 @@ private fun ActionMenuContent(
                                 contentAlignment = Alignment.Center
                             ) {
                                 CutoutBox(
-                                    modifier = Modifier.size(38.dp),
-                                    cutoutRadius = 20.dp,
+                                    modifier = Modifier.size(30.dp),
+                                    cutoutRadius = 16.dp,
                                     overlayAlignment = Alignment.BottomEnd,
                                     overlay = {
                                         Icon(

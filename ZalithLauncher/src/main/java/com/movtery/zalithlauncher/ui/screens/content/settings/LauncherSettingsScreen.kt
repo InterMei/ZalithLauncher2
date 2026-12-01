@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
 import com.movtery.zalithlauncher.setting.enums.AnimationEasing
+import com.movtery.zalithlauncher.setting.enums.AppFont
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -214,6 +215,15 @@ fun LauncherSettingsScreen(
                         onValueChange = {
                             applyLanguage(it)
                         }
+                    )
+
+                    ListSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherFont,
+                        items = AppFont.entries,
+                        title = stringResource(R.string.settings_launcher_font_title),
+                        getItemText = { stringResource(it.nameRes) }
                     )
 
                     SwitchSettingsCard(

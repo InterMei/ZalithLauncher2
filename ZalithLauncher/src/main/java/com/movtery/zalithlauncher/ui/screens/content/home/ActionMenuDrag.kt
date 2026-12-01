@@ -346,3 +346,13 @@ internal fun sideAt(x: Float, width: Float, isRtl: Boolean): ActionMenuSide = wh
     x > width * 2f / 3f -> if (isRtl) ActionMenuSide.START else ActionMenuSide.END
     else -> ActionMenuSide.CENTER
 }
+
+/** 统计列宽度占父容器的比例，另一部分 (0.4) 留给操作菜单 */
+const val STAT_COLUMN_FRACTION = 0.3f
+
+/** 两列统计卡片的起点（占父容器宽度的比例，布局方向坐标） */
+internal fun statColumnSlots(menuSide: ActionMenuSide): Pair<Float, Float> = when (menuSide) {
+    ActionMenuSide.START -> 0.4f to 0.7f
+    ActionMenuSide.CENTER -> 0f to 0.7f
+    ActionMenuSide.END -> 0f to 0.3f
+}

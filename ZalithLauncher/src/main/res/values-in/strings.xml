@@ -1483,7 +1483,7 @@
     <string name="home_stats_today">%s jam hari ini</string>
     <string name="home_stats_play_time">Waktu Main (7 Hari Terakhir)</string>
     <string name="home_changelog_title">Catatan Perubahan</string>
-    <string name="home_changelog_content">• Gaya animasi UI baru\n• Perbaikan FPS mentok 60\n• Beranda ringkas tanpa scroll\n• Renderer, RAM, dan FPS di beranda\n• Menu pemain bisa digeser ke tengah</string>
+    <string name="home_changelog_content">• Bisa pilih font\n• Kartu beranda seragam\n• Model pemain lebih besar</string>
     <string name="home_last_log">Log Game Terakhir</string>
     <string name="home_last_log_none">Belum ada log</string>
     <string name="home_screenshots">Screenshot Terbaru</string>
@@ -1500,4 +1500,6 @@
     <string name="animation_easing_in_out">Ease-in-out</string>
     <string name="game_menu_option_switch_renderer">Tampilan Renderer</string>
     <string name="unofficial_build">Versi modifikasi tidak resmi</string>
+    <string name="settings_launcher_font_title">Font</string>
+    <string name="app_font_default">Bawaan</string>
 </resources>

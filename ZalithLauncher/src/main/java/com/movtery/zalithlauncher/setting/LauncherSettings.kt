@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.PaletteStyle
 import com.movtery.zalithlauncher.setting.enums.ActionMenuSide
+import com.movtery.zalithlauncher.setting.enums.AppFont
 import com.movtery.zalithlauncher.setting.enums.AppLanguage
 import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
 import com.movtery.zalithlauncher.setting.enums.DarkMode
@@ -85,6 +86,11 @@ object LauncherSettings : SettingsRegistry() {
      * 界面进场动画样式
      */
     val launcherAnimateEasing = enumSetting("launcherAnimateEasing", AnimationEasing.DEFAULT)
+
+    /**
+     * 启动器界面字体
+     */
+    val launcherFont = enumSetting("launcherFont", AppFont.DEFAULT)
 
     /**
      * 主界面操作菜单的停泊侧

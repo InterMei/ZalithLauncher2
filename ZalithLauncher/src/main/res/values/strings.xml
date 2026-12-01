@@ -3208,7 +3208,7 @@
     <string name="home_stats_today">%s h today</string>
     <string name="home_stats_play_time">Play Time (Last 7 Days)</string>
     <string name="home_changelog_title">Changelog</string>
-    <string name="home_changelog_content">• New UI animation styles\n• 60 FPS cap fix\n• Compact home, no scrolling\n• Renderer, RAM and FPS on home\n• Player menu can sit in the middle</string>
+    <string name="home_changelog_content">• Choose your font\n• Even home cards\n• Bigger player model</string>
     <string name="home_last_log">Last Game Log</string>
     <string name="home_last_log_none">No log available yet</string>
     <string name="home_screenshots">Latest Screenshots</string>
@@ -3224,5 +3224,13 @@
     <string name="animation_easing_out">Ease-out</string>
     <string name="animation_easing_in_out">Ease-in-out</string>
     <string name="game_menu_option_switch_renderer">Renderer Display</string>
+    <!-- Setting title: choose the font used by the launcher interface -->
+    <string name="settings_launcher_font_title">Font</string>
+    <!-- Font option: the system default font -->
+    <string name="app_font_default">Default</string>
+    <string name="app_font_minecraft" translatable="false">Minecraft</string>
+    <string name="app_font_serif" translatable="false">Serif</string>
+    <string name="app_font_monospace" translatable="false">Monospace</string>
+    <string name="app_font_cursive" translatable="false">Cursive</string>
     <string name="unofficial_build">Unofficial modified version</string>
 </resources>

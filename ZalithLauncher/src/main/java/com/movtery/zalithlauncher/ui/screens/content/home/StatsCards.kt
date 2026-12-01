@@ -73,12 +73,13 @@ fun StatsCards(modifier: Modifier = Modifier) {
     }
 }
 
-/** 游戏时长、渲染器/内存/帧率 */
+/** 游戏时长、渲染器/帧率、内存；两列卡片数量与高度一致 */
 @Composable
 fun StatsStartColumn(modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         PlayTimeCard(modifier = Modifier.weight(1f).fillMaxWidth())
-        SystemInfoCard(modifier = Modifier.weight(1f).fillMaxWidth())
+        RendererCard(modifier = Modifier.weight(1f).fillMaxWidth())
+        RamCard(modifier = Modifier.weight(1f).fillMaxWidth())
     }
 }
 
@@ -86,7 +87,7 @@ fun StatsStartColumn(modifier: Modifier = Modifier) {
 @Composable
 fun StatsEndColumn(modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ChangelogCard(modifier = Modifier.weight(1.2f).fillMaxWidth())
+        ChangelogCard(modifier = Modifier.weight(1f).fillMaxWidth())
         LastLogCard(modifier = Modifier.weight(1f).fillMaxWidth())
         ScreenshotsCard(modifier = Modifier.weight(1f).fillMaxWidth())
     }
@@ -155,7 +156,7 @@ private fun PlayTimeCard(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SystemInfoCard(modifier: Modifier = Modifier) {
+private fun RendererCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val resumed = rememberResumeCount()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
@@ -181,11 +182,17 @@ private fun SystemInfoCard(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.labelMedium
             )
         }
-        //设备内存占用
+    }
+}
+
+/** 设备内存占用 */
+@Composable
+private fun RamCard(modifier: Modifier = Modifier) {
+    StatCard(title = "RAM", modifier = modifier) {
         MemoryPreview(
             modifier = Modifier.fillMaxWidth(),
             textStyle = MaterialTheme.typography.labelSmall,
-            usedText = { used, total -> "RAM ${used.toInt()}/${total.toInt()}MB" }
+            usedText = { used, total -> "${used.toInt()}/${total.toInt()}MB" }
         )
     }
 }
