@@ -68,6 +68,11 @@ object LauncherSettings : SettingsRegistry() {
     val launcherFullScreen = boolSetting("launcherFullScreen", true)
 
     /**
+     * 在启动器界面显示鼠标指针
+     */
+    val launcherShowMouse = boolSetting("launcherShowMouse", true)
+
+    /**
      * 持续型节日彩蛋效果
      */
     val launcherFestivalEffects = boolSetting("launcherFestivalEffects", true)

@@ -44,8 +44,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import com.movtery.zalithlauncher.ui.components.Button
+import com.movtery.zalithlauncher.ui.components.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -240,6 +240,14 @@ fun LauncherSettingsScreen(
                         items = ModelIdleStyle.entries,
                         title = stringResource(R.string.settings_launcher_model_idle_title),
                         getItemText = { stringResource(it.nameRes) }
+                    )
+
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherShowMouse,
+                        title = stringResource(R.string.settings_launcher_show_mouse_title),
+                        summary = stringResource(R.string.settings_launcher_show_mouse_summary)
                     )
 
                     SwitchSettingsCard(

@@ -3262,4 +3262,8 @@
     <string name="model_idle_breathing">Breathing</string>
     <!-- Flat bold color theme in neo-brutalism style -->
     <string name="theme_color_neo">Neo</string>
+    <!-- Title of the switch that shows a mouse pointer in the launcher -->
+    <string name="settings_launcher_show_mouse_title">Show Mouse Pointer</string>
+    <!-- Summary of the launcher mouse pointer switch -->
+    <string name="settings_launcher_show_mouse_summary">Show a mouse pointer at your last touch or hover position in the launcher</string>
 </resources>

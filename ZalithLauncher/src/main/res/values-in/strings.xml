@@ -1516,4 +1516,6 @@
     <string name="model_idle_classic">Klasik</string>
     <string name="model_idle_breathing">Bernapas</string>
     <string name="theme_color_neo">Neo</string>
+    <string name="settings_launcher_show_mouse_title">Tampilkan Pointer Mouse</string>
+    <string name="settings_launcher_show_mouse_summary">Tampilkan pointer mouse di posisi sentuhan atau hover terakhir di launcher</string>
 </resources>
