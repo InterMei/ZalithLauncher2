@@ -3266,4 +3266,8 @@
     <string name="settings_launcher_show_mouse_title">Show Mouse Pointer</string>
     <!-- Summary of the launcher mouse pointer switch -->
     <string name="settings_launcher_show_mouse_summary">Show a mouse pointer at your last touch or hover position in the launcher</string>
+    <!-- Title of the corner roundness slider -->
+    <string name="settings_launcher_corner_radius_title">Corner Roundness</string>
+    <!-- Summary of the corner roundness slider -->
+    <string name="settings_launcher_corner_radius_summary">0 for sharp square corners, higher for rounder shapes</string>
 </resources>

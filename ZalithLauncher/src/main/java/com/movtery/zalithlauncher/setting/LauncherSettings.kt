@@ -68,6 +68,11 @@ object LauncherSettings : SettingsRegistry() {
     val launcherFullScreen = boolSetting("launcherFullScreen", true)
 
     /**
+     * 界面圆角大小（Dp）：0 为直角，越大越圆
+     */
+    val launcherCornerRadius = intSetting("launcherCornerRadius", 8, 0..28)
+
+    /**
      * 在启动器界面显示鼠标指针
      */
     val launcherShowMouse = boolSetting("launcherShowMouse", true)

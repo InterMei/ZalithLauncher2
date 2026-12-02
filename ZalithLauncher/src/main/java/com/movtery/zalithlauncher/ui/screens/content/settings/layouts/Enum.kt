@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings.layouts
 
+import com.movtery.zalithlauncher.ui.theme.neoOuterRadius
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,7 +50,7 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,
@@ -116,7 +117,7 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,

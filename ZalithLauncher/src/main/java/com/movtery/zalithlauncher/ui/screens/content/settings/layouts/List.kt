@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings.layouts
 
+import com.movtery.zalithlauncher.ui.theme.neoOuterRadius
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -71,7 +72,7 @@ private fun <E> BaseListSettingsCard(
     position: CardPosition,
     itemLayout: @Composable (E) -> Unit,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     middleLayout: (@Composable ColumnScope.() -> Unit)? = null,
@@ -175,7 +176,7 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -248,7 +249,7 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -295,7 +296,7 @@ fun <E: Enum<E>> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -340,7 +341,7 @@ fun <E> StringListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemID: (E) -> String,

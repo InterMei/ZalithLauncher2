@@ -1518,4 +1518,6 @@
     <string name="theme_color_neo">Neo</string>
     <string name="settings_launcher_show_mouse_title">Tampilkan Pointer Mouse</string>
     <string name="settings_launcher_show_mouse_summary">Tampilkan pointer mouse di posisi sentuhan atau hover terakhir di launcher</string>
+    <string name="settings_launcher_corner_radius_title">Kebulatan Sudut</string>
+    <string name="settings_launcher_corner_radius_summary">0 untuk sudut kotak tajam, makin besar makin bulat</string>
 </resources>

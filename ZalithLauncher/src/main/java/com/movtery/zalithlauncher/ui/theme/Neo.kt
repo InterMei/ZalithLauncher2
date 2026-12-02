@@ -13,15 +13,19 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.setting.LauncherSettings
 
-/** Neo-brutalism：几乎直角的圆角 */
-val NeoShapes = Shapes(
-    extraSmall = RoundedCornerShape(2.dp),
-    small = RoundedCornerShape(4.dp),
-    medium = RoundedCornerShape(6.dp),
-    large = RoundedCornerShape(8.dp),
-    extraLarge = RoundedCornerShape(10.dp),
-)
+/** 按设置里的圆角大小（Dp）生成各档形状：0 为直角 */
+fun neoShapes(radius: Int): Shapes {
+    fun r(factor: Float) = RoundedCornerShape((radius * factor).dp)
+    return Shapes(
+        extraSmall = r(0.25f), small = r(0.5f), medium = r(0.75f), large = r(1f), extraLarge = r(1.25f)
+    )
+}
+
+/** 设置卡片的外圈圆角，跟随圆角设置 */
+@Composable
+fun neoOuterRadius(): Dp = LauncherSettings.launcherCornerRadius.state.dp
 
 /** 粗描边，颜色随明暗主题取最高对比色 */
 @Composable

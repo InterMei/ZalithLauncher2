@@ -233,6 +233,16 @@ fun LauncherSettingsScreen(
                         getItemText = { stringResource(it.nameRes) }
                     )
 
+                    IntSliderSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherCornerRadius,
+                        title = stringResource(R.string.settings_launcher_corner_radius_title),
+                        summary = stringResource(R.string.settings_launcher_corner_radius_summary),
+                        valueRange = LauncherSettings.launcherCornerRadius.floatRange,
+                        suffix = "dp"
+                    )
+
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,

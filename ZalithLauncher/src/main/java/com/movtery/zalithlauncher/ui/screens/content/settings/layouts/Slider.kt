@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings.layouts
 
+import com.movtery.zalithlauncher.ui.theme.neoOuterRadius
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -48,7 +49,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -130,7 +131,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -179,7 +180,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 8.dp,
+    outerShape: Dp = neoOuterRadius(),
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
