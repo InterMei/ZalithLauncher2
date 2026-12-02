@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 
 fun appTypography(family: FontFamily): Typography = with(Typography()) {
     copy(
@@ -29,9 +30,9 @@ fun appTypography(family: FontFamily): Typography = with(Typography()) {
         headlineLarge = headlineLarge.copy(fontFamily = family),
         headlineMedium = headlineMedium.copy(fontFamily = family),
         headlineSmall = headlineSmall.copy(fontFamily = family),
-        titleLarge = titleLarge.copy(fontFamily = family),
-        titleMedium = titleMedium.copy(fontFamily = family),
-        titleSmall = titleSmall.copy(fontFamily = family),
+        titleLarge = titleLarge.copy(fontFamily = family, fontWeight = FontWeight.Bold),
+        titleMedium = titleMedium.copy(fontFamily = family, fontWeight = FontWeight.Bold),
+        titleSmall = titleSmall.copy(fontFamily = family, fontWeight = FontWeight.Bold),
         bodyLarge = bodyLarge.copy(fontFamily = family),
         bodyMedium = bodyMedium.copy(fontFamily = family),
         bodySmall = bodySmall.copy(fontFamily = family),

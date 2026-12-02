@@ -724,6 +724,7 @@ fun ZalithLauncherTheme(
             colorScheme = currentDisplayScheme,
             motionScheme = MotionScheme.expressive(),
             typography = appTypography(LauncherSettings.launcherFont.state.family),
+            shapes = NeoShapes,
             content = content
         )
     }
