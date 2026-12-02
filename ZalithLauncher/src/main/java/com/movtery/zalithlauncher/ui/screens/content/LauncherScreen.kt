@@ -464,6 +464,7 @@ private fun Modifier.versionLayout(
 @Composable
 private fun VersionsContent(
     version: Version?,
+    onLaunchGame: (Version?) -> Unit,
     toVersionManageScreen: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -739,6 +740,7 @@ private fun ActionMenuContent(
                                 VersionsContent(
                                     modifier = Modifier.weight(1f),
                                     version = version,
+                                    onLaunchGame = onLaunchGame,
                                     toVersionManageScreen = toVersionManageScreen,
                                 )
                             }
