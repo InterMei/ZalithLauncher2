@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import androidx.compose.foundation.border
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
@@ -82,7 +84,7 @@ fun AppAlertDialog(
             DialogFullScreenEffect()
             confirmButton()
         },
-        modifier = modifier,
+        modifier = modifier.border(neoBorder(), shape),
         dismissButton = dismissButton,
         icon = icon,
         title = title,

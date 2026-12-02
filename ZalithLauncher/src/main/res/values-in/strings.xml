@@ -1515,4 +1515,5 @@
     <string name="settings_launcher_model_idle_title">Animasi Diam</string>
     <string name="model_idle_classic">Klasik</string>
     <string name="model_idle_breathing">Bernapas</string>
+    <string name="theme_color_neo">Neo</string>
 </resources>

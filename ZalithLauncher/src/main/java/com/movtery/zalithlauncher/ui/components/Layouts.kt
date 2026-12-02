@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -78,6 +79,7 @@ fun ScalingLabel(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         shape = shape,
         color = color,
+        border = neoBorder(),
         contentColor = contentColor
     ) {
         Row(
@@ -131,6 +133,7 @@ fun ScalingLabel(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         shape = shape,
         color = color,
+        border = neoBorder(),
         contentColor = contentColor,
         onClick = onClick
     ) {
@@ -154,6 +157,7 @@ fun LittleTextLabel(
     Surface(
         modifier = modifier,
         color = color,
+        border = neoBorder(),
         contentColor = contentColor,
         shape = shape
     ) {

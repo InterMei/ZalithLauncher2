@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
@@ -93,6 +94,7 @@ fun SimpleTextInputField(
     Surface(
         modifier = if (imePanEnabled) modifier.imePanAnchor() else modifier,
         color = color,
+        border = neoBorder(),
         contentColor = if (enabled) contentColor else contentColor.copy(alpha = DisabledAlpha),
         shape = shape
     ) {
@@ -168,10 +170,10 @@ fun SmallOutlinedEditField(
     val effectiveTextStyle = textStyle.copy(color = effectiveContentColor)
 
     val borderWidth by animateDpAsState(
-        if (isFocused) 2.dp else 1.dp
+        if (isFocused) 3.dp else 2.dp
     )
     val borderColor by animateColorAsState(
-        if (isFocused) colors.focusedIndicatorColor else colors.unfocusedIndicatorColor
+        if (isFocused) colors.focusedIndicatorColor else MaterialTheme.colorScheme.onSurface
     )
     val labelScope = remember(labelPosition) {
         SimpleTextFieldLabelScope(
@@ -287,7 +289,9 @@ fun OwnOutlinedTextField(
     minLines: Int = 1,
     interactionSource: MutableInteractionSource? = null,
     shape: Shape = OutlinedTextFieldDefaults.shape,
-    colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
+    colors: TextFieldColors = OutlinedTextFieldDefaults.colors(
+        unfocusedBorderColor = MaterialTheme.colorScheme.onSurface
+    ),
     imePanEnabled: Boolean = true,
 ) {
     val focusManager = LocalFocusManager.current

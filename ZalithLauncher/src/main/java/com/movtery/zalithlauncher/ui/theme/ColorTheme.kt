@@ -45,6 +45,7 @@ enum class ColorThemeType {
     ORANGE,
     PURPLE,
     LIME,
+    NEO,
     RAINBOW,
     CUSTOM
 }

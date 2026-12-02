@@ -217,6 +217,7 @@ private fun getPredefinedSeedColor(theme: ColorThemeType, darkTheme: Boolean): I
         ColorThemeType.NAVY -> if (darkTheme) 0xFF93A8D8.toInt() else 0xFF0F172A.toInt()
         ColorThemeType.ORANGE -> 0xFFF97316.toInt()
         ColorThemeType.PURPLE -> 0xFF7C3AED.toInt()
+        ColorThemeType.NEO -> if (darkTheme) 0xFFC7F000.toInt() else 0xFFFFD400.toInt()
         ColorThemeType.LIME -> if (darkTheme) 0xFFC7F000.toInt() else 0xFF5A6B00.toInt()
         ColorThemeType.RAINBOW -> if (darkTheme) 0xFFD3BBFF.toInt() else 0xFF6D3FC0.toInt()
         else -> 0xFFA63A17.toInt()

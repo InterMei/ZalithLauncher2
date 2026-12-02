@@ -610,6 +610,39 @@ private fun customDark(
  * 彩虹主题的色相，每半秒前进 6°，约 30 秒一圈；页面不可见时暂停
  * shortcut: 每一步都会整体换色并重组界面，若低端机掉帧就改为更长的间隔
  */
+/** Neo-brutalism：平涂高饱和色 + 纯黑/纯白文字 */
+private val neoLight = lightColorScheme(
+    primary = Color(0xFFFFD400), onPrimary = Color.Black,
+    primaryContainer = Color(0xFFFFE97A), onPrimaryContainer = Color.Black,
+    secondary = Color(0xFFFF6B9D), onSecondary = Color.Black,
+    secondaryContainer = Color(0xFFFFB3CE), onSecondaryContainer = Color.Black,
+    tertiary = Color(0xFF4DD0E1), onTertiary = Color.Black,
+    tertiaryContainer = Color(0xFFA6EAF2), onTertiaryContainer = Color.Black,
+    background = Color(0xFFFFF8E1), onBackground = Color.Black,
+    surface = Color(0xFFFFF8E1), onSurface = Color.Black,
+    surfaceVariant = Color(0xFFFFFFFF), onSurfaceVariant = Color.Black,
+    outline = Color.Black, outlineVariant = Color.Black,
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF), surfaceContainerHigh = Color(0xFFFFF0B3),
+    surfaceContainerHighest = Color(0xFFFFE97A),
+)
+
+private val neoDark = darkColorScheme(
+    primary = Color(0xFFC7F000), onPrimary = Color.Black,
+    primaryContainer = Color(0xFF8FA800), onPrimaryContainer = Color.Black,
+    secondary = Color(0xFFFF6B9D), onSecondary = Color.Black,
+    secondaryContainer = Color(0xFFB33E69), onSecondaryContainer = Color.White,
+    tertiary = Color(0xFF4DD0E1), onTertiary = Color.Black,
+    tertiaryContainer = Color(0xFF1B8794), onTertiaryContainer = Color.White,
+    background = Color(0xFF0D0D0D), onBackground = Color.White,
+    surface = Color(0xFF0D0D0D), onSurface = Color.White,
+    surfaceVariant = Color(0xFF1F1F1F), onSurfaceVariant = Color.White,
+    outline = Color.White, outlineVariant = Color.White,
+    surfaceContainerLowest = Color(0xFF000000), surfaceContainerLow = Color(0xFF151515),
+    surfaceContainer = Color(0xFF1A1A1A), surfaceContainerHigh = Color(0xFF242424),
+    surfaceContainerHighest = Color(0xFF2E2E2E),
+)
+
 @Composable
 private fun rememberRainbowHue(active: Boolean): Float {
     var step by remember { mutableIntStateOf(45) }
@@ -663,6 +696,7 @@ fun ZalithLauncherTheme(
                 ColorThemeType.ORANGE -> customDark(Color(0xFFF97316), PaletteStyle.Vibrant)
                 ColorThemeType.PURPLE -> customDark(Color(0xFF7C3AED), PaletteStyle.Vibrant)
                 ColorThemeType.LIME -> customDark(Color(0xFFC7F000), PaletteStyle.Vibrant)
+                ColorThemeType.NEO -> neoDark
                 ColorThemeType.RAINBOW -> customDark(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customDark(
                     color = customColor,
@@ -685,6 +719,7 @@ fun ZalithLauncherTheme(
                 ColorThemeType.ORANGE -> customLight(Color(0xFFF97316), PaletteStyle.Vibrant)
                 ColorThemeType.PURPLE -> customLight(Color(0xFF7C3AED), PaletteStyle.Vibrant)
                 ColorThemeType.LIME -> customLight(Color(0xFFC7F000), PaletteStyle.Vibrant)
+                ColorThemeType.NEO -> neoLight
                 ColorThemeType.RAINBOW -> customLight(Color.hsv(rainbowHue, 0.8f, 1f), PaletteStyle.Vibrant)
                 ColorThemeType.CUSTOM -> customLight(
                     color = customColor,

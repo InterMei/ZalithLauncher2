@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -126,6 +127,7 @@ private fun InternalSurface(
         Surface(
             modifier = modifier,
             color = color,
+            border = neoBorder(),
             contentColor = contentColor,
             shape = shape,
             onClick = onClick,
@@ -137,6 +139,7 @@ private fun InternalSurface(
         Surface(
             modifier = modifier,
             color = color,
+            border = neoBorder(),
             contentColor = contentColor,
             shape = shape,
             content = content

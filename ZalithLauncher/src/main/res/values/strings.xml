@@ -3260,4 +3260,6 @@
     <string name="model_idle_classic">Classic</string>
     <!-- Idle animation with a slow breathing motion -->
     <string name="model_idle_breathing">Breathing</string>
+    <!-- Flat bold color theme in neo-brutalism style -->
+    <string name="theme_color_neo">Neo</string>
 </resources>

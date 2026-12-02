@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -322,6 +323,7 @@ fun AccountItem(
     Surface(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         color = color,
+        border = neoBorder(),
         contentColor = contentColor,
         shape = MaterialTheme.shapes.large,
         onClick = {

@@ -191,6 +191,7 @@ fun LauncherSettingsScreen(
                                 ColorThemeType.ORANGE -> stringResource(R.string.theme_color_orange)
                                 ColorThemeType.PURPLE -> stringResource(R.string.theme_color_purple)
                                 ColorThemeType.LIME -> stringResource(R.string.theme_color_lime)
+                                ColorThemeType.NEO -> stringResource(R.string.theme_color_neo)
                                 ColorThemeType.CUSTOM -> stringResource(R.string.generic_custom)
                             }
                         },

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.control
 
+import com.movtery.zalithlauncher.ui.theme.neoBorder
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.Orientation
@@ -649,6 +650,7 @@ private fun KeyButton(
                 shape = shape
             ),
         color = color,
+        border = neoBorder(),
         contentColor = contentColor,
         shape = shape
     ) {
